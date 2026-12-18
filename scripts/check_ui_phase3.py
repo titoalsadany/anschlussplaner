@@ -3,14 +3,14 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from browser import workspace
 from check_ui_phase1 import sign_in
-from gridform.accounts import AccountStore
+from anschlussplaner.accounts import AccountStore
 
 
 def main():
     with TemporaryDirectory() as folder:
         db = str(Path(folder) / 'studies.sqlite3')
         AccountStore(db).register('tito', '12345')
-        with workspace(port=8179, env={'GRIDFORM_DB': db}) as (page, errors):
+        with workspace(port=8179, env={'ANSCHLUSSPLANER_DB': db}) as (page, errors):
             page.set_default_timeout(300_000)
             sign_in(page)
             page.click('[data-act=pj-new]')

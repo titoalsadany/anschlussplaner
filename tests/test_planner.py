@@ -1,9 +1,9 @@
 """Joint planning: one plan for all requests, compared with handling them one by one in arrival order."""
 import pytest
 
-from gridform import planner, reinforce
-from gridform.models import Measure, StudyInput
-from gridform.network import build_network
+from anschlussplaner import planner, reinforce
+from anschlussplaner.models import Measure, StudyInput
+from anschlussplaner.network import build_network
 
 FIVE = "five_house_v1"
 CABLE_5 = {"kind": "parallel_cable", "steps": 0, "to_bus": "house_5"}

@@ -9,8 +9,8 @@ import pdfplumber
 import pytest
 from pypdf import PdfReader
 
-from gridform import projects
-from gridform.api import create_app
+from anschlussplaner import projects
+from anschlussplaner.api import create_app
 
 PASSWORD = 'correct horse battery'
 DEMOS = {'village-today-stress-test': ('Village today · stress test', 'simbench_rural3_v1', 'stress', 8),

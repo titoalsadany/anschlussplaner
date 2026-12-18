@@ -5,7 +5,7 @@ import sqlite3
 import threading
 from fastapi.testclient import TestClient
 import pytest
-from gridform.api import create_app
+from anschlussplaner.api import create_app
 
 PASSWORD = 'correct horse battery'
 
@@ -30,7 +30,7 @@ def test_registration_signs_in(app):
     assert client.get('/api/auth/me').json() == {'user': None, 'accounts': True}
     registered = client.post('/api/auth/register', json={'username': 'Alice', 'password': PASSWORD})
     assert registered.json() == {'user': {'username': 'alice'}}
-    assert PASSWORD not in registered.text and client.cookies['gridform_session'] not in registered.text
+    assert PASSWORD not in registered.text and client.cookies['anschlussplaner_session'] not in registered.text
     assert client.get('/api/auth/me').json() == {'user': {'username': 'alice'}, 'accounts': True}
     assert client.get('/api/grid-projects').json() == {'projects': []}
 
@@ -54,7 +54,7 @@ def test_wrong_password_and_unknown_user_look_the_same(app):
     unknown = client.post('/api/auth/login', json={'username': 'nobody', 'password': 'not the password'})
     assert wrong.status_code == unknown.status_code == 401
     assert wrong.json() == unknown.json() == {'error': {'code': 'sign_in_failed', 'message': 'Wrong username or password.'}}
-    assert 'gridform_session' not in client.cookies
+    assert 'anschlussplaner_session' not in client.cookies
     assert client.post('/api/auth/login', json={'username': 'ALICE', 'password': PASSWORD}).json() == {'user': {'username': 'alice'}}
 
 
@@ -69,12 +69,12 @@ def test_passwords_are_salted_hashes(app):
 
 def test_session_cookie_attributes(app, tmp_path, monkeypatch):
     header = signed_up(app).post('/api/auth/login', json={'username': 'alice', 'password': PASSWORD}).headers['set-cookie']
-    assert 'gridform_session=' in header and 'HttpOnly' in header and 'SameSite=lax' in header and 'Path=/' in header
+    assert 'anschlussplaner_session=' in header and 'HttpOnly' in header and 'SameSite=lax' in header and 'Path=/' in header
     assert f'Max-Age={14 * 86400}' in header
     assert 'Secure' not in header
     with db(app) as conn:
         assert all(len(token_hash) == 64 for (token_hash,) in conn.execute('SELECT token_hash FROM sessions'))
-    monkeypatch.setenv('GRIDFORM_SECURE_COOKIES', '1')
+    monkeypatch.setenv('ANSCHLUSSPLANER_SECURE_COOKIES', '1')
     secure = TestClient(create_app(tmp_path / 'secure.sqlite3'))
     assert 'Secure' in secure.post('/api/auth/register', json={'username': 'alice', 'password': PASSWORD}).headers['set-cookie']
     login = secure.post('/api/auth/login', json={'username': 'alice', 'password': PASSWORD}).headers['set-cookie']
@@ -95,10 +95,10 @@ def test_tool_works_signed_out_but_projects_need_an_account(app):
 
 def test_logout_invalidates_the_session(app):
     client = signed_up(app)
-    token = client.cookies['gridform_session']
+    token = client.cookies['anschlussplaner_session']
     assert client.post('/api/auth/logout').json() == {'user': None}
     assert client.get('/api/auth/me').json()['user'] is None
-    replay = TestClient(app, cookies={'gridform_session': token})
+    replay = TestClient(app, cookies={'anschlussplaner_session': token})
     assert replay.get('/api/auth/me').json() == {'user': None, 'accounts': True}
     assert replay.get('/api/grid-projects').status_code == 401
 
@@ -136,7 +136,7 @@ def test_cross_site_requests_are_blocked(app):
 
 
 def test_demo_mode_switches_off_accounts_and_import(tmp_path, monkeypatch):
-    monkeypatch.setenv('GRIDFORM_DEMO', '1')
+    monkeypatch.setenv('ANSCHLUSSPLANER_DEMO', '1')
     client = TestClient(create_app(tmp_path / 'demo.sqlite3'))
     off = {'error': {'code': 'accounts_off', 'message': 'Accounts are switched off in this demo.'}}
     for response in (client.post('/api/auth/register', json={'username': 'alice', 'password': PASSWORD}),
@@ -200,7 +200,7 @@ def big_login():
 
 @pytest.mark.parametrize('demo', ['0', '1'])
 def test_oversize_bodies_are_refused_before_the_handler(tmp_path, monkeypatch, demo):
-    monkeypatch.setenv('GRIDFORM_DEMO', demo)
+    monkeypatch.setenv('ANSCHLUSSPLANER_DEMO', demo)
     client = TestClient(create_app(tmp_path / 'cap.sqlite3'))
     response = client.post('/api/auth/login', content=big_login(), headers={'Content-Type': 'application/json'})
     assert response.status_code == 413 and response.json() == TOO_LARGE
@@ -261,17 +261,17 @@ def test_deeply_nested_bodies_are_invalid_input(app):
 
 def test_login_closes_the_previous_session(app):
     client = signed_up(app)
-    old = client.cookies['gridform_session']
+    old = client.cookies['anschlussplaner_session']
     assert client.post('/api/auth/login', json={'username': 'alice', 'password': PASSWORD}).status_code == 200
-    assert client.cookies['gridform_session'] != old
+    assert client.cookies['anschlussplaner_session'] != old
     assert client.get('/api/auth/me').json()['user'] == {'username': 'alice'}
-    replay = TestClient(app, cookies={'gridform_session': old})
+    replay = TestClient(app, cookies={'anschlussplaner_session': old})
     assert replay.get('/api/auth/me').json()['user'] is None
     assert replay.get('/api/grid-projects').status_code == 401
 
 
 def test_at_most_two_password_hashes_run_at_once(app, monkeypatch):
-    from gridform import accounts
+    from anschlussplaner import accounts
     real, running, peak, guard = accounts.hashlib.scrypt, [0], [0], threading.Lock()
 
     def tracked(*args, **kwargs):

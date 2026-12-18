@@ -2,8 +2,8 @@
 from fastapi.testclient import TestClient
 import pytest
 
-from gridform import batch, health
-from gridform.api import create_app
+from anschlussplaner import batch, health
+from anschlussplaner.api import create_app
 
 VILLAGE = 'simbench_rural3_v1'
 
@@ -153,8 +153,8 @@ def test_zero_check_is_the_grid_health_baseline_without_options():
 
 
 def test_no_second_cable_is_offered_to_a_bus_the_repairs_already_cable():
-    from gridform import reinforce
-    from gridform.models import Measure
+    from anschlussplaner import reinforce
+    from anschlussplaner.models import Measure
     net, costs = health._Net(VILLAGE).net, reinforce.checked_costs()
     found = [{'kind': 'voltage_low', 'element': 'home_24'}]
     keys = lambda repairs: [key for key, _, _ in health._candidates(net, repairs, found, costs)]

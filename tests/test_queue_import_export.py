@@ -7,12 +7,12 @@ import pandapower.networks as pn
 import pytest
 from fastapi.testclient import TestClient
 
-from gridform.api import create_app
-from gridform.batch import parse_requests, run_batch
-from gridform.fixes import fixes_for
-from gridform.imports import ImportRejected, import_network
-from gridform.models import ConnectionRequest
-from gridform.network import connection_buses, topology
+from anschlussplaner.api import create_app
+from anschlussplaner.batch import parse_requests, run_batch
+from anschlussplaner.fixes import fixes_for
+from anschlussplaner.imports import ImportRejected, import_network
+from anschlussplaner.models import ConnectionRequest
+from anschlussplaner.network import connection_buses, topology
 
 VILLAGE = "simbench_rural3_v1"
 HOLDS = "within_limits_all_samples"

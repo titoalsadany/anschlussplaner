@@ -17,9 +17,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WEB = ROOT / "src" / "gridform" / "web"
-MODULES = ["gf-checks.js", "gf-account.js", "gf-lang.js"]
-SKIP = {"gf-de-app.js", "gf-de-modules.js", "gf-i18n.js"}
+WEB = ROOT / "src" / "anschlussplaner" / "web"
+MODULES = ["ap-checks.js", "ap-account.js", "ap-lang.js"]
+SKIP = {"ap-de-app.js", "ap-de-modules.js", "ap-i18n.js"}
 ALLOW = {"Winter", "PowerFactory (.zip)", "kW", "kWh", "kVA", "EN", "DE", "PDF", "p.u.", "OK", "pp", "Download", "Import", "Details", "1", "2", "3", "Version", "Version {n}", "{q} m × {u} €/m"}   # the same word in both languages
 
 # t('…'), t("…") or t(`…`) where t is a whole identifier (not .t( or fmt().
@@ -60,12 +60,12 @@ def static(scope):
             used.setdefault(k, path.name)
         for d in dynamic:
             (fails if scope == "modules" else warns).append(f"{path.name}: t() with a non-literal key: t({d}…")
-    mod, app = load_dict("gf-de-modules.js"), load_dict("gf-de-app.js")
+    mod, app = load_dict("ap-de-modules.js"), load_dict("ap-de-app.js")
     de = mod if scope == "modules" else {**app, **mod}
     for k, where in sorted(used.items(), key=lambda kv: (kv[1], kv[0])):
         if k not in de:
             fails.append(f"missing German text ({where}): {k!r}")
-    checked = {"gf-de-modules.js": mod} if scope == "modules" else {"gf-de-modules.js": mod, "gf-de-app.js": app}
+    checked = {"ap-de-modules.js": mod} if scope == "modules" else {"ap-de-modules.js": mod, "ap-de-app.js": app}
     for name, d in checked.items():
         for k, v in d.items():
             if not isinstance(v, str) or not v.strip():
@@ -76,7 +76,7 @@ def static(scope):
                 fails.append(f"{name}: placeholders differ for {k!r}: {sorted(set(PH.findall(k)))} vs {sorted(set(PH.findall(v)))}")
     if scope == "modules":
         unused = sorted(set(mod) - set(used))
-        warns += [f"gf-de-modules.js: entry not used by the modules: {k!r}" for k in unused]
+        warns += [f"ap-de-modules.js: entry not used by the modules: {k!r}" for k in unused]
     return fails, warns, len(used), len(mod)
 
 
@@ -90,7 +90,7 @@ def main():
         print("warning:", w)
     for f in fails:
         print("FAIL:", f)
-    print(f"{n_used} keys in scope, {n_mod} entries in gf-de-modules.js")
+    print(f"{n_used} keys in scope, {n_mod} entries in ap-de-modules.js")
     if fails:
         sys.exit(1)
     print("ok")

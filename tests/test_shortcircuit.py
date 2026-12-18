@@ -2,9 +2,9 @@
 import math
 from fastapi.testclient import TestClient
 import pytest
-from gridform import network, shortcircuit
-from gridform.api import create_app
-from gridform.models import ConnectionRequest, Measure
+from anschlussplaner import network, shortcircuit
+from anschlussplaner.api import create_app
+from anschlussplaner.models import ConnectionRequest, Measure
 
 VILLAGE = network.VILLAGE_ID
 EV = ConnectionRequest(kind="ev", bus_id="home_1", p_kw=22)
@@ -163,7 +163,7 @@ def test_cable_below_smallest_fuse_is_a_clear_error(monkeypatch):
 
 
 def test_switchgear_rating_counts_as_assumed_unless_entered():
-    from gridform.models import ShortCircuitSettings
+    from anschlussplaner.models import ShortCircuitSettings
     low = ShortCircuitSettings.model_construct(_fields_set=set(), switchgear_ka=1.0)      # a default too low for the station
     assumed = shortcircuit.check(VILLAGE, HOME_24, settings=low)
     gear = checks(assumed)["switchgear_withstands"]

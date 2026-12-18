@@ -18,7 +18,7 @@ import pandapower as pp
 KIND = sys.argv[1] if len(sys.argv) > 1 else "rural3"
 SCENARIO = int(sys.argv[2]) if len(sys.argv) > 2 else 0      # 0 today, 1 = 2024, 2 = 2034
 STEM = f"simbench_{KIND}" + ({1: "_2024", 2: "_2034"}.get(SCENARIO, ""))
-DATA = Path(__file__).resolve().parents[1] / "src" / "gridform" / "data"
+DATA = Path(__file__).resolve().parents[1] / "src" / "anschlussplaner" / "data"
 LEVELS = 65535
 
 

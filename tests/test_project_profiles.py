@@ -3,8 +3,8 @@ from copy import deepcopy
 
 import pytest
 from fastapi.testclient import TestClient
-from gridform import project_profiles
-from gridform.api import create_app
+from anschlussplaner import project_profiles
+from anschlussplaner.api import create_app
 
 
 def project_file():

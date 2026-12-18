@@ -10,12 +10,12 @@ Inspected 2 December 2026. Recorded source hashes and repository commit lookup:
   checklists for future supported scope, not automatic new feature support.
 - Layout: https://github.com/SanPen/VeraGrid/blob/master/src/VeraGrid/Gui/Diagrams/SchematicWidget/schematic_auto_layout.py
   Root selection, connectivity, subtree spans and voltage-level treatment are
-  relevant design ideas. GRIDFORM implements its own small deterministic layout
+  relevant design ideas. Anschlussplaner implements its own small deterministic layout
   without Qt, NetworkX or VeraGrid as additional runtime dependencies. Dense-label
   clearance is not guaranteed by either reading this code or writing coordinates.
 - Reference: https://github.com/SanPen/VeraGrid/blob/master/Grids_and_profiles/grids/IEEE_14.dgs
   Used to inspect graphical schemas and symbol/port conventions. Equipment values
-  and vendor graphics are not copied into GRIDFORM's reference circuit.
+  and vendor graphics are not copied into Anschlussplaner's reference circuit.
 - Source fixture for d_net:
   https://github.com/SanPen/VeraGrid/blob/master/src/tests/data/grids/DGS/ThreePhasePowerGroundedStar.dgs
   This newer-target fixture establishes the observed symbol name only, not

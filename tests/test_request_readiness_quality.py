@@ -1,7 +1,7 @@
 import pytest
-from gridform import imports, project_solve
-from gridform.projects import ProjectState
-from gridform.network import build_network
+from anschlussplaner import imports, project_solve
+from anschlussplaner.projects import ProjectState
+from anschlussplaner.network import build_network
 
 
 def state(n):
@@ -38,7 +38,7 @@ def test_duplicate_labels_are_explained_without_renaming():
 
 
 def test_oversized_solve_reports_workload_without_changing_saved_requests(tmp_path):
- from gridform.api import create_app
+ from anschlussplaner.api import create_app
  from test_grid_projects import signed_up, created
  app=create_app(tmp_path/'requests.sqlite3');client=signed_up(app)
  detail=created(client,network_id='five_house_v1',assumption='default');pid=detail['project']['id']

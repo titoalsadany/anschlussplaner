@@ -30,5 +30,5 @@ starting with `#` is reported as a row error.
 | `city_today_mixed.csv` | SimBench urban network (`simbench_urban6_v1`) | 12 mixed requests on one dense area. Same file the app offers as its sample. |
 | `template.csv` | Five-house teaching feeder | Header plus two valid example rows (one EV, one PV). Replace the rows with your own. |
 
-The app downloads its own copies from `src/gridform/web/sample_requests*.csv`; those are kept in
+The app downloads its own copies from `src/anschlussplaner/web/sample_requests*.csv`; those are kept in
 sync with `village_today_mixed.csv` and `city_today_mixed.csv` (a test checks this).

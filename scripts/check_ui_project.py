@@ -33,7 +33,7 @@ def saved(page, n):
 
 
 def server_version(page):
-    return page.evaluate("async () => (await (await fetch('/api/grid-projects/' + localStorage.getItem('gridform.project'))).json()).project.version")
+    return page.evaluate("async () => (await (await fetch('/api/grid-projects/' + localStorage.getItem('anschlussplaner.project'))).json()).project.version")
 
 
 def no_overflow(page, width, label):
@@ -180,7 +180,7 @@ def run():
 
         # a save from an older base (another tab saved first): the change is made again on top of the newest version,
         # once, with no "Changed elsewhere" toast
-        page.evaluate("""async () => { const id = localStorage.getItem('gridform.project');
+        page.evaluate("""async () => { const id = localStorage.getItem('anschlussplaner.project');
           const doc = await (await fetch('/api/grid-projects/' + id)).json();
           await fetch('/api/grid-projects/' + id + '/versions', { method: 'POST', headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ base: doc.project.version, note: 'Saved in another tab', state: doc.state }) }); }""")
@@ -188,7 +188,7 @@ def run():
         page.click('#right [data-act="pj-preview"][data-v="tap_step:-1"]')
         page.click('#right [data-act="pj-use"]')
         saved(page, 4)
-        notes = [v["note"] for v in page.evaluate("async () => (await (await fetch('/api/grid-projects/' + localStorage.getItem('gridform.project'))).json()).versions")]
+        notes = [v["note"] for v in page.evaluate("async () => (await (await fetch('/api/grid-projects/' + localStorage.getItem('anschlussplaner.project'))).json()).versions")]
         check(server_version(page) == 4 and steps(page) == 2 and notes[-2] == "Saved in another tab"
               and notes[-1].startswith("Grid repair: "), f"the fix is saved on top of the other tab's version: {notes}")
         check(page.locator('.toast:has-text("Changed elsewhere")').count() == 0, "no 'Changed elsewhere' toast")

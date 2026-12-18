@@ -1,9 +1,9 @@
 """SimBench future scenarios (2024, 2034), all six study cases and the devices per bus."""
 import pytest
 
-from gridform import engine
-from gridform.models import StudyInput, StudyLimits, UncertaintySweep
-from gridform.network import (SIMBENCH, build_network, day_profiles, device_kind, snapshot_meta, study_profile,
+from anschlussplaner import engine
+from anschlussplaner.models import StudyInput, StudyLimits, UncertaintySweep
+from anschlussplaner.network import (SIMBENCH, build_network, day_profiles, device_kind, snapshot_meta, study_profile,
                               topology, year_profiles)
 
 FUTURE = ("simbench_rural3_2024_v1", "simbench_rural3_2034_v1", "simbench_urban6_2024_v1", "simbench_urban6_2034_v1")

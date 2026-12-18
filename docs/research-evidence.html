@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GRIDFORM · Research &amp; Evidence</title><style>
+<title>Anschlussplaner · Research &amp; Evidence</title><style>
 :root{--ink:#16161d;--muted:#5c5c6b;--accent:#6d4bd0;--line:#e4e2ec;--card:#f7f6fb}
 *{box-sizing:border-box}body{font:16px/1.65 system-ui,sans-serif;color:var(--ink);margin:0;background:#fff}
 main{max-width:1040px;margin:auto;padding:40px 22px 80px}h1{line-height:1.15;font-size:2.5rem}h2{margin-top:42px}
@@ -11,7 +11,7 @@ th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}code{over
 .flow{display:flex;flex-wrap:wrap;gap:12px}.flow span{padding:10px;background:var(--card);border:1px solid var(--line)}
 @media print{main{max-width:none;padding:0}nav{display:none}.table{overflow:visible}table{font-size:8pt}.card{break-inside:avoid}}
 </style></head><body>
-<nav aria-label="Project documentation"><strong>GRIDFORM Connect</strong><a href="project-overview.html">What is GRIDFORM?</a><a href="research-evidence.html">Research &amp; Evidence</a></nav>
+<nav aria-label="Project documentation"><strong>Anschlussplaner</strong><a href="project-overview.html">What is Anschlussplaner?</a><a href="research-evidence.html">Research &amp; Evidence</a></nav>
 <main><h1>Research &amp; Evidence</h1><p class="lede">What we can learn from six public benchmark networks, and what the evidence still leaves open.</p>
 <h2>The question and method</h2><p>How does a selected low-voltage network respond to demand, solar and additional connections? The baseline screen uses balanced AC snapshot calculations and the saved stress demand sweep. Chosen voltage and equipment limits are study assumptions. These results are simulated benchmark cases, not measurements, forecasts or an operator approval.</p><div class="table"><table><thead><tr><th scope="col">Packaged model</th><th scope="col">All sampled cases hold</th><th scope="col">V min (p.u.)</th><th scope="col">V max (p.u.)</th><th scope="col">Max transformer loading (%)</th></tr></thead><tbody><tr><td>simbench_rural3_v1</td><td>no</td><td>0.8986</td><td>1.0718</td><td>97.3</td></tr><tr><td>simbench_urban6_v1</td><td>yes</td><td>0.9144</td><td>1.0550</td><td>81.4</td></tr><tr><td>simbench_rural3_2024_v1</td><td>no</td><td>0.8927</td><td>1.1006</td><td>145.1</td></tr><tr><td>simbench_rural3_2034_v1</td><td>no</td><td>0.8839</td><td>1.1015</td><td>168.5</td></tr><tr><td>simbench_urban6_2024_v1</td><td>yes</td><td>0.9141</td><td>1.0665</td><td>82.0</td></tr><tr><td>simbench_urban6_2034_v1</td><td>no</td><td>0.9184</td><td>1.0943</td><td>116.3</td></tr></tbody></table></div><h2>Findings and engineering implications</h2>
 <article class="card"><h3>1 · Diagnose the original grid first</h3><p>4 of 6 packaged grids violate at least one selected threshold before any new request. An inherited violation must be distinguished from the change caused by a customer. A failed baseline needs review before an unconditional capacity claim.</p><p>simbench_rural3_v1, simbench_rural3_2024_v1, simbench_rural3_2034_v1, simbench_urban6_2034_v1</p></article>

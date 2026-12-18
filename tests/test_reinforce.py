@@ -4,11 +4,11 @@ import json
 import pytest
 from fastapi.testclient import TestClient
 
-from gridform import engine, reinforce
-from gridform.api import create_app
-from gridform.models import ConnectionRequest, Measure, StudyInput, StudyLimits, UncertaintySweep
-from gridform.network import URBAN_ID, VILLAGE_ID, build_network, path_lines, study_profile
-from gridform.validation import _far_home
+from anschlussplaner import engine, reinforce
+from anschlussplaner.api import create_app
+from anschlussplaner.models import ConnectionRequest, Measure, StudyInput, StudyLimits, UncertaintySweep
+from anschlussplaner.network import URBAN_ID, VILLAGE_ID, build_network, path_lines, study_profile
+from anschlussplaner.validation import _far_home
 
 HOLDS = "within_limits_all_samples"
 FAR = _far_home(VILLAGE_ID)[0]["id"]

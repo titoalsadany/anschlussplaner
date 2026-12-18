@@ -1,4 +1,4 @@
-# SimBench in GRIDFORM
+# SimBench in Anschlussplaner
 
 ## What SimBench is
 
@@ -22,9 +22,9 @@ A SimBench code reads `1-LV-rural3--2-sw`:
 | `2` | scenario: `0` today, `1` 2024, `2` 2034 |
 | `sw` | switches are modelled as switches |
 
-## Networks GRIDFORM ships
+## Networks Anschlussplaner ships
 
-| GRIDFORM id | SimBench code | Label in the network list |
+| Anschlussplaner id | SimBench code | Label in the network list |
 |---|---|---|
 | `simbench_rural3_v1` | `1-LV-rural3--0-sw` | SimBench rural village (118 connection points) |
 | `simbench_rural3_2024_v1` | `1-LV-rural3--1-sw` | Village · 2024 scenario |
@@ -68,11 +68,11 @@ generator is PV, so those two factors have no effect here. In a radial LV grid w
 transformer there is no outage to simulate, so `n1` gives the same result as `hL`. The engine
 solves identical cases only once.
 
-In GRIDFORM, every SimBench network (and every imported network) is checked in all six cases. Studies saved before the six-case update have a different study hash; compare the verdict.
+In Anschlussplaner, every SimBench network (and every imported network) is checked in all six cases. Studies saved before the six-case update have a different study hash; compare the verdict.
 `study_profile()["scenarios"]` lists them. Each entry has an `id`, a `simbench_case` code, a
 `label` and a `description`:
 
-| GRIDFORM id | SimBench | Batch-result key |
+| Anschlussplaner id | SimBench | Batch-result key |
 |---|---|---|
 | `high_demand` | hL | `last_<m>` |
 | `high_generation` | lPV | `pv_<m>` |
@@ -93,7 +93,7 @@ verdicts on today's networks do not change.
 
 ## Device types and profiles
 
-Every load, PV system and battery in a SimBench grid names its profile. GRIDFORM sorts devices
+Every load, PV system and battery in a SimBench grid names its profile. Anschlussplaner sorts devices
 into kinds by the start of the profile name (`network.PROFILE_KINDS`, `network.device_kind`):
 
 | Profile prefix | Example | Kind | What it is |
@@ -138,10 +138,10 @@ names, so their buses have `devices: []` and the network has `device_counts: {}`
   Only the battery the user adds in the day simulation is modelled.
 - A connection request is added on top of all of these devices, just as on today's grids.
 
-## What GRIDFORM imports and how
+## What Anschlussplaner imports and how
 
 `scripts/build_simbench_snapshot.py <grid> [scenario]` copies one SimBench grid into
-`src/gridform/data/`:
+`src/anschlussplaner/data/`:
 
 - `<stem>.json` holds the pandapower model: buses renamed `station_mv`, `station_lv`, `home_N`
   and `node_N`, feeders numbered clockwise from north, closed switches removed, and electrical
@@ -175,7 +175,7 @@ model hashes and the shipped validation file stay valid.
 
 The SimBench data is published under the Open Database License (ODbL) 1.0. Individual contents
 fall under the Database Contents License 1.0. The `simbench` Python package is BSD-3-Clause. The
-snapshots in `src/gridform/data/` are a derived database and are shared under ODbL with
+snapshots in `src/anschlussplaner/data/` are a derived database and are shared under ODbL with
 attribution. See `THIRD_PARTY_NOTICES.md`.
 
 ## Sources

@@ -4,8 +4,8 @@ import sqlite3
 import threading
 from fastapi.testclient import TestClient
 import pytest
-from gridform import projects
-from gridform.api import create_app
+from anschlussplaner import projects
+from anschlussplaner.api import create_app
 
 PASSWORD = 'correct horse battery'
 NEW = {'name': 'Village feeder', 'network_id': 'simbench_rural3_v1', 'assumption': 'stress'}
@@ -150,9 +150,9 @@ def test_export_then_import_gives_the_same_versions(app):
     alice.post(f'/api/grid-projects/{project_id}/restore/0')
     exported = alice.get(f'/api/grid-projects/{project_id}/export')
     assert exported.status_code == 200
-    assert exported.headers['content-disposition'] == 'attachment; filename="dorfli-sud-feeder-1.gridform.json"'
+    assert exported.headers['content-disposition'] == 'attachment; filename="dorfli-sud-feeder-1.anschlussplaner.json"'
     file = exported.json()
-    assert (file['format'], file['version'], file['app_version']) == ('gridform-project', 1, app.version)
+    assert (file['format'], file['version'], file['app_version']) == ('anschlussplaner-project', 1, app.version)
     assert file['project'] == {'name': 'Dörfli Süd / feeder 1', 'network_id': 'simbench_rural3_v1', 'assumption': 'stress'}
     assert [v['n'] for v in file['versions']] == [0, 1, 2]
     imported = bob.post('/api/grid-projects/import', json=file)
@@ -170,7 +170,7 @@ def test_import_refuses_files_that_are_not_valid_projects(app):
     file = client.get(f'/api/grid-projects/{project_id}/export').json()
     first, second = file['versions']
     broken_state = {**second, 'state': {**second['state'], 'decisions': {'nobody': {'key': 'reject', 'kw': None}}}}
-    for bad in ({**file, 'format': 'gridform-study'}, {**file, 'version': 2}, {**file, 'versions': []},
+    for bad in ({**file, 'format': 'anschlussplaner-study'}, {**file, 'version': 2}, {**file, 'versions': []},
                 {**file, 'versions': [first, broken_state]}, {**file, 'versions': [second]},
                 {**file, 'versions': [first, {**second, 'created_at': 'yesterday'}]},
                 {**file, 'project': {**file['project'], 'assumption': 'default'}}, {**file, 'extra': 1}):
@@ -359,7 +359,7 @@ def test_a_finalized_version_takes_only_a_reopen(app):
                          {**finalized, 'finalized': False}):
         response = save(client, project_id, 1, not_a_reopen)
         assert response.status_code == 409 and response.json()['error']['code'] == 'finalized', not_a_reopen
-    # As gf-project.js reopen saves it: the same state, not finalized, without the Final step.
+    # As ap-project.js reopen saves it: the same state, not finalized, without the Final step.
     reopened = save(client, project_id, 1, {**finalized, 'finalized': False, 'steps': finalized['steps'][:-1]}, note='Reopened')
     assert reopened.status_code == 201 and reopened.json()['project']['version'] == 2
     assert save(client, project_id, 2, state(repairs=[])).status_code == 201

@@ -1,6 +1,6 @@
 from copy import deepcopy
 import pytest
-from gridform import project_capacity, projects
+from anschlussplaner import project_capacity, projects
 
 
 def file_state():
@@ -71,7 +71,7 @@ def test_real_engine_capacity_checks_all_cases():
 
 def test_api_ownership_revision_and_bounds(tmp_path):
     from fastapi.testclient import TestClient
-    from gridform.api import create_app
+    from anschlussplaner.api import create_app
     client = TestClient(create_app(tmp_path / 'capacity.sqlite3'))
     client.post('/api/auth/register', json={'username': 'alice', 'password': 'correct horse battery'})
     created = client.post('/api/grid-projects', json={'name': 'Capacity', 'network_id': 'five_house_v1',

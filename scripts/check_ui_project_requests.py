@@ -42,7 +42,7 @@ def saved(page, n):
 
 
 def server_state(page):
-    return page.evaluate("async () => (await (await fetch('/api/grid-projects/' + localStorage.getItem('gridform.project'))).json())")
+    return page.evaluate("async () => (await (await fetch('/api/grid-projects/' + localStorage.getItem('anschlussplaner.project'))).json())")
 
 
 def cost_of(state):
@@ -69,7 +69,7 @@ def run():
         page.on("request", lambda r: posts.append((r.url, r.post_data)) if r.method == "POST" and "/api/" in r.url else None)
         idle(page)
         # pass/fail tones follow the server's flags on unrounded values: 0.89996 p.u. arrives as 0.9 but is outside 0.90
-        flags = page.evaluate("""async () => { const { outside } = await import('/gf-viz.js');
+        flags = page.evaluate("""async () => { const { outside } = await import('/ap-viz.js');
           const L = { min_voltage_pu: 0.9, max_voltage_pu: 1.1, max_line_loading_percent: 100, max_transformer_loading_percent: 100 };
           const c = { V: [1, 0.9], L: [100, 50], T: 100, out: { V: [1], L: [0], T: [] } };
           return [outside(c, 'V', 1, L), outside(c, 'L', 0, L), outside(c, 'T', 0, L), outside(c, 'V', 0, L), outside({ ...c, out: undefined }, 'V', 1, L)]; }""")
@@ -244,7 +244,7 @@ def run():
         # its verdict in the step's joint check; an undecided one its verdict alone at the requested power
         page.wait_for_selector("#right [data-pj-verdict]", timeout=LONG)
         idle(page)
-        want = page.evaluate("""async () => { const id = localStorage.getItem('gridform.project'), st = (await (await fetch('/api/grid-projects/' + id)).json()).state;
+        want = page.evaluate("""async () => { const id = localStorage.getItem('anschlussplaner.project'), st = (await (await fetch('/api/grid-projects/' + id)).json()).state;
           const ck = await (await fetch('/api/grid-check', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
             network_id: st.network_id, assumption: st.assumption, repairs: st.repairs.map((r) => ({ ...r.measure, reason: r.reason })),
             requests: st.requests.map((r) => ({ id: r.id, kind: r.kind, bus_id: r.bus_id, p_kw: r.p_kw, q_kvar: r.q_kvar ?? 0 })), decisions: st.decisions }) })).json();
@@ -277,7 +277,7 @@ def run():
         page.wait_for_selector('#right [data-act="pj-rm"][data-v="NA-2624"]')
 
         # remove a request with a double click, after a version saved elsewhere: the change is made once, on top of it
-        page.evaluate("""async () => { const id = localStorage.getItem('gridform.project'), d = await (await fetch('/api/grid-projects/' + id)).json();
+        page.evaluate("""async () => { const id = localStorage.getItem('anschlussplaner.project'), d = await (await fetch('/api/grid-projects/' + id)).json();
           await fetch('/api/grid-projects/' + id + '/versions', { method: 'POST', headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ base: d.project.version, note: 'Changed in another tab', state: d.state }) }); }""")
         watch_toasts(page)
@@ -314,7 +314,7 @@ def run():
         idle(page)
 
         # four repairs: the Cost comparison sends all of them as applied; Remove this repair saves a version without it
-        page.evaluate("""async () => { const id = localStorage.getItem('gridform.project'), d = await (await fetch('/api/grid-projects/' + id)).json(), st = d.state;
+        page.evaluate("""async () => { const id = localStorage.getItem('anschlussplaner.project'), d = await (await fetch('/api/grid-projects/' + id)).json(), st = d.state;
           const more = [{ measure: { kind: 'parallel_cable', to_bus: 'home_24' }, reason: 'requests', cost_eur: 1000 },
                         { measure: { kind: 'parallel_cable', to_bus: 'home_20' }, reason: 'requests', cost_eur: 1000 },
                         { measure: { kind: 'transformer_size', sn_kva: 630 }, reason: 'requests', cost_eur: 1000 }];

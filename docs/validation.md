@@ -23,7 +23,7 @@ The first fixture run failed because pandapower's automatic DC initialization di
 
 ## Hand check in the app
 
-More → Reference circuit (`POST /api/reference-circuit`, `src/gridform/reference.py`) solves one two-bus 400 V circuit with pandapower and with the textbook formulas I = P / (√3·U·cos φ) and ΔU ≈ √3·I·(R·cos φ + X·sin φ), and shows both side by side with a one-line diagram. Default case: 11 kW, 100 m, R = 0.206 Ω/km, X = 0.08 Ω/km, cos φ = 1.
+More → Reference circuit (`POST /api/reference-circuit`, `src/anschlussplaner/reference.py`) solves one two-bus 400 V circuit with pandapower and with the textbook formulas I = P / (√3·U·cos φ) and ΔU ≈ √3·I·(R·cos φ + X·sin φ), and shows both side by side with a one-line diagram. Default case: 11 kW, 100 m, R = 0.206 Ω/km, X = 0.08 Ω/km, cos φ = 1.
 
 | | Hand calculation | Solver | Difference |
 |---|---|---|---|

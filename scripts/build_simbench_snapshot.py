@@ -32,7 +32,7 @@ if SCENARIO not in YEARS:
     sys.exit("unknown scenario")
 SOURCE_CODE = f"1-LV-{KIND}--{SCENARIO}-sw"
 STEM = f"simbench_{KIND}" + (f"_{YEARS[SCENARIO]}" if SCENARIO else "")
-OUT = Path(__file__).resolve().parents[1] / "src" / "gridform" / "data"
+OUT = Path(__file__).resolve().parents[1] / "src" / "anschlussplaner" / "data"
 
 
 def main():

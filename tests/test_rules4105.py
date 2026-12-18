@@ -6,10 +6,10 @@ import pytest
 from fastapi.testclient import TestClient
 from pandapower.pf.runpp_3ph import runpp_3ph
 
-from gridform import engine, rules4105, sequence, validation
-from gridform.api import create_app
-from gridform.models import ConnectionRequest, StudyInput, StudyLimits, UncertaintySweep
-from gridform.network import VILLAGE_ID, study_profile
+from anschlussplaner import engine, rules4105, sequence, validation
+from anschlussplaner.api import create_app
+from anschlussplaner.models import ConnectionRequest, StudyInput, StudyLimits, UncertaintySweep
+from anschlussplaner.network import VILLAGE_ID, study_profile
 
 FAR = validation._far_home(VILLAGE_ID)[0]["id"]
 

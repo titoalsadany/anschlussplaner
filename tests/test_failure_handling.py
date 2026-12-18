@@ -7,8 +7,8 @@ import pandapower
 from pandapower.powerflow import LoadflowNotConverged
 import pytest
 
-from gridform import engine, health, project_report
-from gridform.api import create_app
+from anschlussplaner import engine, health, project_report
+from anschlussplaner.api import create_app
 
 FIVE = 'five_house_v1'
 VILLAGE = 'simbench_rural3_v1'

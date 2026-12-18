@@ -27,9 +27,9 @@ def main():
             listener.bind(("127.0.0.1", 0))
         port = listener.getsockname()[1]
         url = f"http://127.0.0.1:{port}"
-        print(f"GRIDFORM Projects: {url}   |   tito / 12345", flush=True)
+        print(f"Anschlussplaner Projects: {url}   |   tito / 12345", flush=True)
         threading.Thread(target=open_when_ready, args=(url,), daemon=True).start()
-        config = uvicorn.Config("gridform.api:create_app", factory=True, host="127.0.0.1", port=port)
+        config = uvicorn.Config("anschlussplaner.api:create_app", factory=True, host="127.0.0.1", port=port)
         uvicorn.Server(config).run(sockets=[listener])
 
 

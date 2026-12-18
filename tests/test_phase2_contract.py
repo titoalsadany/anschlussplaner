@@ -1,7 +1,7 @@
 """Independent contract check: reproduction detects changed models and retains history."""
 from fastapi.testclient import TestClient
-from gridform.api import create_app
-from gridform.network import NETWORK_SPEC
+from anschlussplaner.api import create_app
+from anschlussplaner.network import NETWORK_SPEC
 
 
 def test_reproduction_detects_model_drift_and_preserves_original(tmp_path, monkeypatch):

@@ -2,10 +2,10 @@
 measure the grid already has. Losses before and after a plan."""
 import pytest
 
-from gridform import project_solve, reinforce
-from gridform.models import ConnectionRequest
-from gridform.network import build_network
-from gridform.projects import ProjectState
+from anschlussplaner import project_solve, reinforce
+from anschlussplaner.models import ConnectionRequest
+from anschlussplaner.network import build_network
+from anschlussplaner.projects import ProjectState
 from test_project_solve import STATE, check
 
 CABLE = {'kind': 'parallel_cable', 'to_bus': 'house_5'}

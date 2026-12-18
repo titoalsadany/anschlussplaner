@@ -1,11 +1,11 @@
-# GRIDFORM Connect: one-click start on Windows.
+# Anschlussplaner: one-click start on Windows.
 # Right-click > "Run with PowerShell", or in a terminal in this folder:  powershell -ExecutionPolicy Bypass -File .\start-windows.ps1
 # First run: creates .venv, installs the app and creates the demo user tito / 12345. Later runs just start it.
 # Needs Python 3.11, 3.12 or 3.13 (newer versions have no ready-made pandas/scipy packages yet).
 $ErrorActionPreference = 'Stop'
 Set-Location -Path $PSScriptRoot
 $py = '.\.venv\Scripts\python.exe'
-$noPython = 'GRIDFORM needs Python 3.11, 3.12 or 3.13. Install Python 3.12: winget install Python.Python.3.12 - then run this script again.'
+$noPython = 'Anschlussplaner needs Python 3.11, 3.12 or 3.13. Install Python 3.12: winget install Python.Python.3.12 - then run this script again.'
 
 # "Python 3.12.4" -> 3.12.4 when it is a supported version (3.11 to 3.13), else $null.
 function Get-SupportedVersion([string[]]$lines) {
@@ -28,7 +28,7 @@ function Test-Python([string]$exe, [string[]]$exeArgs) {
 if (Test-Path $py) {
     $old = (& $py --version 2>&1 | ForEach-Object { "$_" }) -join ' '
     if (-not (Get-SupportedVersion $old)) {
-        Write-Host "The existing environment (.venv) uses $old, which GRIDFORM does not support. Creating it again with a supported Python..."
+        Write-Host "The existing environment (.venv) uses $old, which Anschlussplaner does not support. Creating it again with a supported Python..."
         Remove-Item -Recurse -Force .venv
     }
 }
@@ -48,15 +48,15 @@ if (-not (Test-Path $py)) {
     & $make.exe @($make.args) -m venv .venv
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path $py)) { throw 'Could not create the Python environment (.venv).' }
 }
-$stamp = '.venv\gridform-installed.txt'
+$stamp = '.venv\anschlussplaner-installed.txt'
 $version = (Select-String -Path pyproject.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
 if (-not (Test-Path $stamp) -or (Get-Content $stamp) -ne $version) {
-    Write-Host "Installing GRIDFORM Connect $version (first time takes a few minutes)..."
+    Write-Host "Installing Anschlussplaner $version (first time takes a few minutes)..."
     & $py -m pip install --upgrade pip --quiet
     # Ready-made packages only: if one is missing for this Python, stop here instead of trying to compile it.
     & $py -m pip install -e . --only-binary=numpy --only-binary=pandas --only-binary=scipy --quiet
     if ($LASTEXITCODE -ne 0) {
-        throw 'GRIDFORM installation failed. If the messages above say that no matching distribution was found for numpy, pandas or scipy, this Python has no ready-made packages for them: install Python 3.12 (winget install Python.Python.3.12), delete the .venv folder and run this script again.'
+        throw 'Anschlussplaner installation failed. If the messages above say that no matching distribution was found for numpy, pandas or scipy, this Python has no ready-made packages for them: install Python 3.12 (winget install Python.Python.3.12), delete the .venv folder and run this script again.'
     }
     Set-Content -Path $stamp -Value $version
 }

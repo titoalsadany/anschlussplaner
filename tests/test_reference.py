@@ -3,8 +3,8 @@ import math
 
 import pytest
 from fastapi.testclient import TestClient
-from gridform.api import create_app
-from gridform.reference import circuit
+from anschlussplaner.api import create_app
+from anschlussplaner.reference import circuit
 
 
 def test_default_case_hand_and_solver_agree():

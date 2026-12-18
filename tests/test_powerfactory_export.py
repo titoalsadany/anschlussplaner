@@ -6,8 +6,8 @@ from pathlib import Path
 import pandapower as pp
 import pytest
 
-from gridform.powerfactory import UnsupportedExport, export_snapshot, reference_results
-from gridform import network
+from anschlussplaner.powerfactory import UnsupportedExport, export_snapshot, reference_results
+from anschlussplaner import network
 
 spec = importlib.util.spec_from_file_location('acceptance', Path(__file__).parents[1] / 'scripts/build_powerfactory_acceptance.py')
 acceptance = importlib.util.module_from_spec(spec)

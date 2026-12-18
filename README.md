@@ -1,10 +1,12 @@
-# GRIDFORM Connect
+# Anschlussplaner
 
 A browser tool for exploring low-voltage grid connections with Python, pandapower and SimBench.
 
+> **Formerly “GRIDFORM Connect”.** Renamed in December 2026: “grid-forming” is an established term for inverter control, which this tool is not about. Anschlussplaner (German for *connection planner*) says what it does. Project files saved under the old name (`.gridform.json`) and the old `GRIDFORM_*` settings still work.
+
 **Actively developed.** This is a working development release. I am still improving the workflow, testing more networks and expanding the PowerFactory export. Updates will appear here as the project develops.
 
-I’m Mohamed Khaled, an electrical engineering and information technology student at the University of Duisburg-Essen. I built GRIDFORM to understand how new EV chargers and solar systems affect a distribution grid, and how different planning choices change the result. It brings the network, requests, calculations and decisions into one saved project. Calculations run in pandapower.
+I’m Mohamed Khaled, an electrical engineering and information technology student at the University of Duisburg-Essen. I built Anschlussplaner to understand how new EV chargers and solar systems affect a distribution grid, and how different planning choices change the result. It brings the network, requests, calculations and decisions into one saved project. Calculations run in pandapower.
 
 ## Start on Windows
 
@@ -25,7 +27,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 python scripts/add_user.py tito 12345
-python -m uvicorn gridform.api:create_app --factory --host 127.0.0.1 --port 8000
+python -m uvicorn anschlussplaner.api:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
 Use Python 3.11–3.13; Python 3.12 is recommended. Run one server process.
@@ -60,15 +62,15 @@ Imported networks are checked before normalisation. Invalid voltage, cable and t
 
 ## Power BI Desktop
 
-[Download the Village report](https://github.com/titoalsadany/gridform-connect/raw/refs/heads/main/powerbi/GRIDFORM-Village.zip) · [Download all five demo projects](https://github.com/titoalsadany/gridform-connect/raw/refs/heads/main/powerbi/GRIDFORM-PowerBI.zip)
+[Download the Village report](https://github.com/titoalsadany/anschlussplaner/raw/refs/heads/main/powerbi/Anschlussplaner-Village.zip) · [Download all five demo projects](https://github.com/titoalsadany/anschlussplaner/raw/refs/heads/main/powerbi/Anschlussplaner-PowerBI.zip)
 
-1. Extract the entire ZIP. Keep `GRIDFORM.pbip` beside the report and semantic model folders.
-2. Open `GRIDFORM.pbip` in Power BI Desktop. **On first open, click Refresh now or Home → Refresh**, wait for the tables to load, then save.
+1. Extract the entire ZIP. Keep `Anschlussplaner.pbip` beside the report and semantic model folders.
+2. Open `Anschlussplaner.pbip` in Power BI Desktop. **On first open, click Refresh now or Home → Refresh**, wait for the tables to load, then save.
 3. In the five-project report, select one project on each page to see its KPIs and planning curves. The Village report opens without a project selector.
 
 **Blank charts or “Some of the tables have incomplete or no data”?** Refresh loads the snapshot embedded in the project. If the screen stays empty, clear any filters and check `START.html` in your browser. The Village example has 14 requests, 10 open and €18,300 in estimated costs. If Refresh reports an error, include the table name and error message when reporting it.
 
-**Leerer Bericht beim ersten Öffnen?** ZIP vollständig entpacken, `GRIDFORM.pbip` öffnen und **Jetzt aktualisieren** oder **Start → Aktualisieren** wählen. Danach speichern. Bei mehreren Projekten auf jeder Seite ein Projekt auswählen. Die Vorschau in `START.html` funktioniert auch ohne Power BI.
+**Leerer Bericht beim ersten Öffnen?** ZIP vollständig entpacken, `Anschlussplaner.pbip` öffnen und **Jetzt aktualisieren** oder **Start → Aktualisieren** wählen. Danach speichern. Bei mehreren Projekten auf jeder Seite ein Projekt auswählen. Die Vorschau in `START.html` funktioniert auch ohne Power BI.
 
 The report compares the last step that added requests with the final plan. When no requests were added, it uses the initial network instead. Red indicators flag values outside the project limits. Costs are planning assumptions. Refresh reloads the same saved data and does not run a new grid calculation.
 
@@ -82,7 +84,7 @@ The minimal reference network has been imported successfully: its native diagram
 
 ## Research and current scope
 
-The package contains six frozen SimBench network snapshots and a small teaching network. SimBench supplies public benchmark models, not the measured network of a particular operator. GRIDFORM studies voltage, cable and transformer loading under stated assumptions, compares candidate measures and records the decisions.
+The package contains six frozen SimBench network snapshots and a small teaching network. SimBench supplies public benchmark models, not the measured network of a particular operator. Anschlussplaner studies voltage, cable and transformer loading under stated assumptions, compares candidate measures and records the decisions.
 
 The representative day study uses quarter-hour profiles. Its result applies to that day and its assumptions. Planning costs are estimates. A successful calculation is not an operator connection approval or a complete standards assessment.
 

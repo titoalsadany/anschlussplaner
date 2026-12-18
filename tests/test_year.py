@@ -7,10 +7,10 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from gridform import timeseries, year
-from gridform.api import create_app
-from gridform.models import ConnectionRequest, StudyLimits
-from gridform.network import day_profiles, study_profile, year_profiles
+from anschlussplaner import timeseries, year
+from anschlussplaner.api import create_app
+from anschlussplaner.models import ConnectionRequest, StudyLimits
+from anschlussplaner.network import day_profiles, study_profile, year_profiles
 
 VILLAGE, FAR = "simbench_rural3_v1", "home_24"
 CHARGER = ConnectionRequest(kind="ev", bus_id=FAR, p_kw=22)

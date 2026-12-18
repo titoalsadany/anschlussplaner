@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from gridform.models import ConnectionRequest, StudyInput, StudyLimits, UncertaintySweep
+from anschlussplaner.models import ConnectionRequest, StudyInput, StudyLimits, UncertaintySweep
 
 
 @pytest.mark.parametrize("value", [-1, 251, float("nan"), float("inf"), -float("inf")])

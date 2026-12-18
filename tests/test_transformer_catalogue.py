@@ -5,10 +5,10 @@ import pandapower as pp
 import pandapower.networks as pn
 import pytest
 
-from gridform import engine, health, planner, reinforce
-from gridform.imports import import_network
-from gridform.models import ConnectionRequest, Measure, StudyInput
-from gridform.network import NETWORK_IDS, build_network
+from anschlussplaner import engine, health, planner, reinforce
+from anschlussplaner.imports import import_network
+from anschlussplaner.models import ConnectionRequest, Measure, StudyInput
+from anschlussplaner.network import NETWORK_IDS, build_network
 
 URBAN = "simbench_urban6_v1"      # 630 kVA 20/0.4 kV station
 

@@ -1,6 +1,6 @@
 # Development status
 
-GRIDFORM Connect is actively developed. The current workflow supports saved grid projects, connection requests, joint planning, capacity estimates, representative day studies, PDF and Excel reports, and PowerFactory snapshot export.
+Anschlussplaner is actively developed. The current workflow supports saved grid projects, connection requests, joint planning, capacity estimates, representative day studies, PDF and Excel reports, and PowerFactory snapshot export.
 
 The minimal PowerFactory reference has imported with a visible diagram and produced load-flow output. Selected transformer, solar and fixed-tap home-voltage results have been compared. Larger layouts, graphical editing and complete city comparisons need further checks.
 

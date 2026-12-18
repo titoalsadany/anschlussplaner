@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from browser import workspace
-from gridform.accounts import AccountStore
+from anschlussplaner.accounts import AccountStore
 
 
 def sign_in(page):
@@ -17,7 +17,7 @@ def sign_in(page):
 
 def state(page):
     return page.evaluate("""async () => {
-      const id = localStorage.getItem('gridform.project');
+      const id = localStorage.getItem('anschlussplaner.project');
       return (await fetch('/api/grid-projects/' + id)).json();
     }""")
 
@@ -26,7 +26,7 @@ def main():
     with TemporaryDirectory() as folder:
         db = str(Path(folder) / 'studies.sqlite3')
         AccountStore(db).register('tito', '12345')
-        env = {'GRIDFORM_DB': db}
+        env = {'ANSCHLUSSPLANER_DB': db}
         with workspace(port=8176, env=env) as (page, errors):
             # Exercise the offline map path even on machines that have a working GPU.
             page.route('**/vendor/three.module.js', lambda route: route.abort())

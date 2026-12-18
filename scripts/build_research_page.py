@@ -25,8 +25,8 @@ th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}code{over
 def shell(title, body):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GRIDFORM · {escape(title)}</title><style>{CSS}</style></head><body>
-<nav aria-label="Project documentation"><strong>GRIDFORM Connect</strong><a href="project-overview.html">What is GRIDFORM?</a><a href="research-evidence.html">Research &amp; Evidence</a></nav>
+<title>Anschlussplaner · {escape(title)}</title><style>{CSS}</style></head><body>
+<nav aria-label="Project documentation"><strong>Anschlussplaner</strong><a href="project-overview.html">What is Anschlussplaner?</a><a href="research-evidence.html">Research &amp; Evidence</a></nav>
 <main><h1>{escape(title)}</h1>{body}<footer><p class="muted">Mohamed Khaled · ongoing learning and research project. SimBench and pandapower retain their upstream authorship.</p></footer></main></body></html>\n'''
 
 
@@ -106,17 +106,17 @@ PYTHONPATH=src python -m pytest -q</pre><p>The page tables and baseline figures 
 <h2>The problem</h2><p>More charging and rooftop solar change voltage and equipment loading in a neighbourhood. A planner needs to understand the existing grid, the effect of new requests and which tested changes could help.</p>
 <h2>The workflow</h2><div class="flow"><span>1 · Select and check the grid</span><span>2 · Repair inherited problems</span><span>3 · Add requests at homes</span><span>4 · Compare joint plans</span><span>5 · Review and export</span></div>
 <p>One saved project contains Map, Capacity, Grid data and Evidence views. Changes create versions; History and Undo support review. Studies retain the selected assumptions and effective connection powers. Failed calculations remain unresolved.</p>
-<h2>What I am building and learning</h2><p>I am Mohamed Khaled, an electrical-engineering student developing GRIDFORM as an ongoing learning and research project. I use public benchmark networks to investigate connection assessment, scenario sensitivity and reproducible engineering software. Results are linked to the recorded studies.</p>
+<h2>What I am building and learning</h2><p>I am Mohamed Khaled, an electrical-engineering student developing Anschlussplaner as an ongoing learning and research project. I use public benchmark networks to investigate connection assessment, scenario sensitivity and reproducible engineering software. Results are linked to the recorded studies.</p>
 <h2>Architecture</h2><p>The browser sends study inputs to a Python/FastAPI service. The assessment engine builds the selected network state and calls pandapower. SQLite stores project versions and research records. Reports, workbooks and DGS exports use those selected inputs and results. Presentation code does not invent electrical values.</p>
 <h2>What is demonstrated</h2><p>Saved planning workflows, studies on six packaged SimBench networks, German Excel/PDF reporting and electrical snapshot export. Three small PowerFactory home-voltage comparisons agree within the declared tolerance. Native diagram export is implemented for testing; external acceptance and full-city comparison remain pending.</p>
 <h2>Use and scope</h2><p>This is preliminary engineering decision support. It helps expose assumptions and compare evaluated alternatives. It is not a connection permit or a complete regulatory assessment. Read <a href="research-evidence.html">Research &amp; Evidence</a> for findings, limitations and reproduction commands.</p>'''
     return {'research-evidence.html': shell('Research & Evidence', body),
-            'project-overview.html': shell('What is GRIDFORM?', overview)}
+            'project-overview.html': shell('What is Anschlussplaner?', overview)}
 
 
 def build(root=ROOT):
     pages = render(root)
-    for folder in (root / 'docs', root / 'src/gridform/web'):
+    for folder in (root / 'docs', root / 'src/anschlussplaner/web'):
         folder.mkdir(parents=True, exist_ok=True)
         for name, text in pages.items():
             (folder / name).write_text(text, encoding='utf-8')

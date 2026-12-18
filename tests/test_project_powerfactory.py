@@ -3,11 +3,11 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
 import pytest
-from gridform.project_powerfactory import bundle
+from anschlussplaner.project_powerfactory import bundle
 
 
 def project():
-    return json.loads((Path(__file__).parents[1] / 'src/gridform/data/demo_projects/city-today-checked-reinforcement.gridform.json').read_text())
+    return json.loads((Path(__file__).parents[1] / 'src/anschlussplaner/data/demo_projects/city-today-checked-reinforcement.anschlussplaner.json').read_text())
 
 
 def test_saved_city_export_matches_production_cases():
@@ -30,7 +30,7 @@ def test_bad_selection_rejected(version, step):
 
 def test_export_api_ownership_and_selection(tmp_path):
     from fastapi.testclient import TestClient
-    from gridform.api import create_app
+    from anschlussplaner.api import create_app
     app = create_app(tmp_path / 'test.sqlite3')
     with TestClient(app) as owner, TestClient(app) as other:
         for client, name in ((owner, 'owner'), (other, 'other')):

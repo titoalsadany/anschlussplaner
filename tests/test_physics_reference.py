@@ -6,7 +6,7 @@ import math
 
 import pandapower as pp
 import pytest
-from gridform.engine import solve_case
+from anschlussplaner.engine import solve_case
 
 
 @pytest.mark.parametrize("load_kw", [0, 15, 30])

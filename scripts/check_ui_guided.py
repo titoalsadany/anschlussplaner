@@ -58,7 +58,7 @@ def saved(page, n):
 
 
 def server(page):
-    return page.evaluate("async () => (await (await fetch('/api/grid-projects/' + localStorage.getItem('gridform.project'))).json())")
+    return page.evaluate("async () => (await (await fetch('/api/grid-projects/' + localStorage.getItem('anschlussplaner.project'))).json())")
 
 
 def primaries(page):

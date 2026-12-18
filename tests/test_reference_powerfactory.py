@@ -1,5 +1,5 @@
 """Cross-solver reference (acceptance A1): the two-bus test grid that was exported to DIgSILENT PowerFactory 15.1.6 as
-a DGS file, solved by GRIDFORM's engine (engine.solve_case: preflight, then pandapower's balanced AC load flow) and
+a DGS file, solved by Anschlussplaner's engine (engine.solve_case: preflight, then pandapower's balanced AC load flow) and
 compared with the values PowerFactory reported for the same grid.
 
 The grid, as in the DGS file:
@@ -9,12 +9,12 @@ The grid, as in the DGS file:
   ElmXnet slack at Supply_400V, usetp 1.0 p.u.
   ElmLod  at Home_400V, plini 0.011 MW, qlini 0.002 Mvar
 
-GRIDFORM has no builder for an arbitrary grid like this one (its networks are the allowlisted ones), so the grid is
+Anschlussplaner has no builder for an arbitrary grid like this one (its networks are the allowlisted ones), so the grid is
 built in plain pandapower and solved through the engine's own solve path.
 """
 import pandapower as pp
 
-from gridform.engine import solve_case
+from anschlussplaner.engine import solve_case
 
 # PowerFactory 15.1.6, balanced AC load flow of the DGS grid above.
 POWERFACTORY_HOME_VOLTAGE_PU = 0.99848

@@ -5,9 +5,9 @@ import time
 
 import pytest
 
-from gridform import health, planner, project_solve
-from gridform.projects import ProjectState, Repair
-from gridform.models import Measure
+from anschlussplaner import health, planner, project_solve
+from anschlussplaner.projects import ProjectState, Repair
+from anschlussplaner.models import Measure
 from test_grid_projects import app, created, signed_up  # noqa: F401  (app is a fixture)
 
 CITY = 'simbench_urban6_v1'

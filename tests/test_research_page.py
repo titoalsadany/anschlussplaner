@@ -12,7 +12,7 @@ spec.loader.exec_module(page)
 def test_published_pages_are_exactly_regenerable():
     for name, html in page.render().items():
         assert (ROOT / 'docs' / name).read_text(encoding='utf-8') == html
-        assert (ROOT / 'src/gridform/web' / name).read_text(encoding='utf-8') == html
+        assert (ROOT / 'src/anschlussplaner/web' / name).read_text(encoding='utf-8') == html
         assert '<script' not in html and 'fetch(' not in html
         assert 'PowerFactory 15' not in html
 
@@ -65,4 +65,4 @@ def test_research_evidence_ignores_windows_default_encoding(monkeypatch):
     monkeypatch.setattr(Path, 'read_text', windows_read)
     for name, html in page.render().items():
         assert (ROOT / 'docs' / name).read_text(encoding='utf-8') == html
-        assert (ROOT / 'src/gridform/web' / name).read_text(encoding='utf-8') == html
+        assert (ROOT / 'src/anschlussplaner/web' / name).read_text(encoding='utf-8') == html

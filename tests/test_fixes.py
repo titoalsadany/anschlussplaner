@@ -1,9 +1,9 @@
 """Fix options are calculated, bounded and honest about options that do not hold."""
 from fastapi.testclient import TestClient
-from gridform import engine
-from gridform.api import create_app
-from gridform.fixes import fixes_for
-from gridform.models import ConnectionRequest, StudyInput
+from anschlussplaner import engine
+from anschlussplaner.api import create_app
+from anschlussplaner.fixes import fixes_for
+from anschlussplaner.models import ConnectionRequest, StudyInput
 
 HOLDS = "within_limits_all_samples"
 
@@ -52,7 +52,7 @@ def test_request_that_holds_gets_no_fixes_and_api_validates(tmp_path):
 
 def test_the_tap_option_is_calculated_on_the_grid_with_the_repairs():
     """In a project with a second cable, the tap option is the cable and the tap together, not the tap on the bare grid."""
-    from gridform.models import Measure, UncertaintySweep
+    from anschlussplaner.models import Measure, UncertaintySweep
     cable = Measure(kind="parallel_cable", to_bus="home_100")
     out = fixes_for(ConnectionRequest(kind="ev", bus_id="home_24", p_kw=22), network_id="simbench_rural3_v1", applied=(cable,),
                     sweep=UncertaintySweep(load_scale_min=0.8, load_scale_max=1.2, samples=2))
@@ -63,7 +63,7 @@ def test_the_tap_option_is_calculated_on_the_grid_with_the_repairs():
 
 
 def test_with_as_many_measures_as_a_study_takes_no_option_adds_one():
-    from gridform.models import Measure, UncertaintySweep
+    from anschlussplaner.models import Measure, UncertaintySweep
     eight = (Measure(kind="transformer_size", sn_kva=630), *[Measure(kind="parallel_cable", to_bus=f"home_{i}") for i in range(1, 8)])
     out = fixes_for(ConnectionRequest(kind="ev", bus_id="home_24", p_kw=150), network_id="simbench_rural3_v1", applied=eight,
                     sweep=UncertaintySweep(load_scale_min=1.0, load_scale_max=1.0, samples=2))

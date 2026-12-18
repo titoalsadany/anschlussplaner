@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 import pandapower as pp
-from gridform.powerfactory import export_snapshot, reference_results
+from anschlussplaner.powerfactory import export_snapshot, reference_results
 
 
 def fixture(*, solar=False, tap=0):

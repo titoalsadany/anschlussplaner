@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "status": "ok",
   "provenance": {
-    "study_hash": "5ce247b350a42422a700b97a32e8423090dc1e1f9704e9cdeb462433054b65db",
+    "study_hash": "5afaf2169cb1a7f7c08f50a3d71854d4d8b9a23577533b4cfc9589a6eff51c91",
     "input": {
       "network_id": "five_house_v1",
       "request": {
@@ -27,7 +27,7 @@
       "id": "five_house_v1",
       "name": "Synthetic five-house feeder",
       "description": "Illustrative five-house radial feeder; not operator data.",
-      "source": "GRIDFORM synthetic fixture",
+      "source": "Anschlussplaner synthetic fixture",
       "source_url": null,
       "license": "Project-authored synthetic data",
       "model_hash": "2aaea9cc1ef1a0b24158c5bee99cc9b39a693ff05ebb1096891a03cc27965008",

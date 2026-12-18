@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from gridform.batch import parse_requests
+from anschlussplaner.batch import parse_requests
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "examples" / "requests"
@@ -30,4 +30,4 @@ def test_many_chargers_has_twenty_ev_requests():
 @pytest.mark.parametrize("sample,example", [("sample_requests_village.csv", "village_today_mixed.csv"),
                                             ("sample_requests_urban.csv", "city_today_mixed.csv")])
 def test_app_samples_match_examples(sample, example):
-    assert (ROOT / "src/gridform/web" / sample).read_bytes() == (DIR / example).read_bytes()
+    assert (ROOT / "src/anschlussplaner/web" / sample).read_bytes() == (DIR / example).read_bytes()
