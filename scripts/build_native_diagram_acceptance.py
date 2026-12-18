@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 import pandapower as pp
-from gridform.powerfactory import export_snapshot, reference_results
+from anschlussplaner.powerfactory import export_snapshot, reference_results
 from build_powerfactory_acceptance import fixture
 
 
@@ -34,13 +34,13 @@ def build(destination):
         (destination / (key + '.manifest.json')).write_text(json.dumps(manifest, indent=2))
         (destination / (key + '.expected.json')).write_text(json.dumps(reference_results(net), indent=2, allow_nan=False))
         (destination / (key + '.pandapower.json')).write_text(pp.to_json(net))
-    (destination / 'START_HERE.txt').write_text('''GRIDFORM native diagram acceptance — import the minimal case first
+    (destination / 'START_HERE.txt').write_text('''Anschlussplaner native diagram acceptance — import the minimal case first
 
 1. File > Import > DGS Format. Select 00_Minimal_Diagram.dgs.
 2. Import into a new project with a unique project name. Do not overwrite your work.
 3. Activate its grid and study case if prompted.
 4. Open Data Manager > Network Model > Diagrams.
-5. Open GRIDFORM single-line diagram. Use Fit to window if needed.
+5. Open Anschlussplaner single-line diagram. Use Fit to window if needed.
 6. Confirm two busbars, one source, one cable and one load appear, connected.
 7. Select and move one symbol to confirm it is editable. Do not change electrical parameters.
 8. Run balanced AC load flow. Automatic transformer taps OFF; 20 C cable resistance;

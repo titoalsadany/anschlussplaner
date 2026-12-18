@@ -1,8 +1,8 @@
 """Structural acceptance is separate from the user's native import acceptance."""
 from copy import deepcopy
 import pytest
-from gridform.powerfactory import export_snapshot, _Tables
-from gridform import network
+from anschlussplaner.powerfactory import export_snapshot, _Tables
+from anschlussplaner import network
 from test_powerfactory_export import parse, acceptance
 
 

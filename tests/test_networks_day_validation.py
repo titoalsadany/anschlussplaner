@@ -3,10 +3,10 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from gridform import batch, timeseries, validation
-from gridform.api import create_app
-from gridform.models import ConnectionRequest
-from gridform.network import build_network, day_profiles, topology
+from anschlussplaner import batch, timeseries, validation
+from anschlussplaner.api import create_app
+from anschlussplaner.models import ConnectionRequest
+from anschlussplaner.network import build_network, day_profiles, topology
 
 VILLAGE, URBAN = "simbench_rural3_v1", "simbench_urban6_v1"
 
@@ -46,7 +46,7 @@ def test_auto_mode_takes_a_tap_step_and_keeps_it_for_later_requests():
 
 
 def test_auto_mode_limits_power_with_a_reserve_and_reports_what_blocks_the_rest():
-    data = open("src/gridform/web/sample_requests_urban.csv", "rb").read()
+    data = open("src/anschlussplaner/web/sample_requests_urban.csv", "rb").read()
     rows, errors = batch.parse_requests(data, "u.csv", URBAN)
     out = batch.run_batch(rows, errors, network_id=URBAN, mode="auto")
     limited = out["variants"]["NA-3106"]
@@ -113,7 +113,7 @@ def test_independent_sweep_matches_the_engine_and_notices_a_changed_cable():
     net = build_network(VILLAGE)
     net.ext_grid["vm_pu"] = 0.965
     import pandapower as pp
-    from gridform.engine import solver_settings
+    from anschlussplaner.engine import solver_settings
     pp.runpp(net, **solver_settings(net))
     own = validation.independent_sweep(net)
     assert max(abs(own[i] - net.res_bus.vm_pu.at[i]) for i in own) < 1e-4

@@ -1,6 +1,6 @@
 import pytest
 from pydantic import ValidationError
-from gridform import projects, project_research
+from anschlussplaner import projects, project_research
 
 
 def test_cohort_matches_total_power_at_same_home():
@@ -31,8 +31,8 @@ def test_research_rejects_missing_version_and_other_network_home():
 
 
 def test_cohort_uses_saved_decisions_and_repairs():
-    from gridform import health
-    from gridform.models import ConnectionRequest
+    from anschlussplaner import health
+    from anschlussplaner.models import ConnectionRequest
     state = projects.initial_state('five_house_v1', 'default').model_dump(mode='json')
     state['requests'] = [{'id':'existing', 'kind':'ev', 'bus_id':'house_5', 'p_kw':22, 'q_kvar':0}]
     state['decisions'] = {'existing':{'key':'limit_power','kw':4.2}}
@@ -49,7 +49,7 @@ def test_cohort_uses_saved_decisions_and_repairs():
 
 def test_research_api_owner_and_input_scope(tmp_path):
     from fastapi.testclient import TestClient
-    from gridform.api import create_app
+    from anschlussplaner.api import create_app
     app = create_app(tmp_path / 'study.sqlite3')
     with TestClient(app) as client:
         assert client.post('/api/auth/register',json={'username':'researcher','password':'correct-horse-battery'}).status_code == 201
@@ -68,7 +68,7 @@ def test_research_api_owner_and_input_scope(tmp_path):
 
 def test_old_step_is_reproducible_after_newer_decision(monkeypatch):
     from copy import deepcopy
-    from gridform import health
+    from anschlussplaner import health
     first = projects.initial_state('five_house_v1', 'default').model_dump(mode='json')
     first['requests'] = [{'id': 'existing', 'kind': 'ev', 'bus_id': 'house_5', 'p_kw': 22}]
     first['steps'].append({'n': 1, 'kind': 'requests', 'title': 'Requests', 'note': ''})
@@ -91,7 +91,7 @@ def test_old_step_is_reproducible_after_newer_decision(monkeypatch):
 
 def test_saved_research_survives_restart_and_is_owned(tmp_path):
     from fastapi.testclient import TestClient
-    from gridform.api import create_app
+    from anschlussplaner.api import create_app
     path = tmp_path / 'saved.sqlite3'
     with TestClient(create_app(path)) as client:
         client.post('/api/auth/register',json={'username':'researcher','password':'correct-horse-battery'})

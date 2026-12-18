@@ -1,8 +1,8 @@
 """GET /api/grid-projects/{id}/grid: the project's grid at a step, with that step's repairs applied."""
 from fastapi.testclient import TestClient
 import pytest
-from gridform import engine
-from gridform.api import create_app
+from anschlussplaner import engine
+from anschlussplaner.api import create_app
 
 PASSWORD = 'correct horse battery'
 ORIGINAL_STEP = {'n': 0, 'kind': 'original', 'title': 'Original grid', 'note': ''}

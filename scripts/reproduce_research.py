@@ -1,7 +1,7 @@
 """Recalculate baseline results for the six packaged SimBench snapshots."""
 import json
 from pathlib import Path
-from gridform import health, network
+from anschlussplaner import health, network
 
 rows = []
 for network_id in network.SIMBENCH:

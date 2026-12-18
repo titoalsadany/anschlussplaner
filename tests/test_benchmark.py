@@ -1,9 +1,9 @@
 import pytest
 import pandas as pd
 from pandapower.networks import simple_four_bus_system
-from gridform.network import build_network, network_detail, network_catalog, model_fingerprint
-from gridform.models import StudyInput
-from gridform.engine import assess, solve_case
+from anschlussplaner.network import build_network, network_detail, network_catalog, model_fingerprint
+from anschlussplaner.models import StudyInput
+from anschlussplaner.engine import assess, solve_case
 
 
 def test_public_example_preserves_electrical_parameters():
@@ -51,7 +51,7 @@ def test_public_example_assessment_is_reproducible():
 
 
 def test_numeric_solver_error_is_inconclusive(monkeypatch):
-    import gridform.engine as engine
+    import anschlussplaner.engine as engine
     def fail(*args, **kwargs):
         raise FloatingPointError("injected numerical failure")
     monkeypatch.setattr(engine.pp, "runpp", fail)

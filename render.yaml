@@ -1,11 +1,11 @@
 services:
   - type: web
-    name: gridform-connect
+    name: anschlussplaner
     runtime: docker
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
-      - key: GRIDFORM_DEMO
+      - key: ANSCHLUSSPLANER_DEMO
         value: "1"
-      - key: GRIDFORM_SECURE_COOKIES
+      - key: ANSCHLUSSPLANER_SECURE_COOKIES
         value: "1"

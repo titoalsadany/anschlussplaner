@@ -6,14 +6,14 @@ Local use only: anyone who can run this already has the database file.
 import os
 import sys
 
-from gridform.accounts import AccountStore
+from anschlussplaner.accounts import AccountStore
 
 
 def main(argv):
     if len(argv) not in (3, 4):
         print(__doc__.strip())
         return 2
-    path = argv[3] if len(argv) == 4 else os.environ.get('GRIDFORM_DB', 'data/studies.sqlite3')
+    path = argv[3] if len(argv) == 4 else os.environ.get('ANSCHLUSSPLANER_DB', 'data/studies.sqlite3')
     os.makedirs(os.path.dirname(path) or '.', exist_ok=True)
     if AccountStore(path).register(argv[1], argv[2]) is None:
         print(f'The user "{argv[1]}" already exists in {path}.')

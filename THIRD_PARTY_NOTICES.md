@@ -2,7 +2,7 @@
 
 ## pandapower 3.2.1
 
-GRIDFORM calls the public `simple_four_bus_system` example factory. Only bus display identifiers are renamed; electrical parameters are retained. This is a small public reference, not a measured German feeder. Source: https://github.com/e2nIEE/pandapower/blob/v3.2.1/pandapower/networks/simple_pandapower_test_networks.py
+Anschlussplaner calls the public `simple_four_bus_system` example factory. Only bus display identifiers are renamed; electrical parameters are retained. This is a small public reference, not a measured German feeder. Source: https://github.com/e2nIEE/pandapower/blob/v3.2.1/pandapower/networks/simple_pandapower_test_networks.py
 
 License verified against the installed distribution and the official tagged LICENSE retrieved on 11 November 2026: https://raw.githubusercontent.com/e2nIEE/pandapower/v3.2.1/LICENSE
 
@@ -34,7 +34,7 @@ WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWIS
 WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-The bundled Three.js r160 module in src/gridform/web/vendor is distributed under the MIT license. Its copyright and license are reproduced in three-LICENSE.txt.
+The bundled Three.js r160 module in src/anschlussplaner/web/vendor is distributed under the MIT license. Its copyright and license are reproduced in three-LICENSE.txt.
 
 ## SimBench benchmark data
 
@@ -46,5 +46,5 @@ https://opendatacommons.org/licenses/dbcl/1.0/
 Source and license statement: https://simbench.de/en/download/
 Source identifiers, normalization and adjustments are recorded in each *.meta.json.
 Preserve attribution and these notices when sharing the data and adapted extracts.
-SimBench and its contributors do not endorse GRIDFORM. No proprietary operator
+SimBench and its contributors do not endorse Anschlussplaner. No proprietary operator
 network or employer workbook template is included.

@@ -6,9 +6,9 @@ import pandas as pd
 import pytest
 from pandapower.powerflow import LoadflowNotConverged
 
-import gridform.engine as engine
-from gridform.models import StudyInput, StudyLimits
-from gridform.network import build_network
+import anschlussplaner.engine as engine
+from anschlussplaner.models import StudyInput, StudyLimits
+from anschlussplaner.network import build_network
 
 
 @pytest.fixture(scope="module")

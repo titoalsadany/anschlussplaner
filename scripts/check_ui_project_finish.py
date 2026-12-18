@@ -36,7 +36,7 @@ def server(page, path=""):
 
 
 def current(page):
-    return server(page, "/" + page.evaluate("localStorage.getItem('gridform.project')"))
+    return server(page, "/" + page.evaluate("localStorage.getItem('anschlussplaner.project')"))
 
 
 def no_overflow(page, width, label):
@@ -85,7 +85,7 @@ def run():
 
         # the Projects page lists the demo projects
         page.wait_for_selector('#right [data-act="pj-demo"][data-v="village-today-stress-test"]')
-        demos = len(list((Path(__file__).resolve().parents[1] / "src/gridform/data/demo_projects").glob("*.gridform.json")))
+        demos = len(list((Path(__file__).resolve().parents[1] / "src/anschlussplaner/data/demo_projects").glob("*.anschlussplaner.json")))
         check(page.locator('#right [data-act="pj-demo"]').count() == demos, f"all {demos} demo projects are listed")
         check("Finalized" in page.text_content("#right .pj-demos"), "the finalized demo is marked")
         no_overflow(page, 390, "projects")
@@ -127,8 +127,8 @@ def run():
         res, down = fetched(page, '#right [data-act="pj-dl"][data-v="xlsx"]', "results.xlsx")
         check(res.status == 200 and res.headers["content-type"] == XLSX and down.suggested_filename.endswith(".xlsx"), "results workbook")
         res, down = fetched(page, '#pj-dl-menu [data-act="pj-dl"][data-v="file"]', "/export", menu=True)
-        check(res.status == 200 and down.suggested_filename.endswith(".gridform.json"), f"project file: {down.suggested_filename}")
-        path = "/tmp/ui-project-finish.gridform.json"
+        check(res.status == 200 and down.suggested_filename.endswith(".anschlussplaner.json"), f"project file: {down.suggested_filename}")
+        path = "/tmp/ui-project-finish.anschlussplaner.json"
         down.save_as(path)
         with open(path, encoding="utf-8") as f:
             file = json.load(f)

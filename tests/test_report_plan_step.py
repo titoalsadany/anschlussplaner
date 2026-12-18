@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from gridform import project_report
+from anschlussplaner import project_report
 
-DEMO = Path(__file__).parents[1] / 'src/gridform/data/demo_projects/village-today-stress-test.gridform.json'
+DEMO = Path(__file__).parents[1] / 'src/anschlussplaner/data/demo_projects/village-today-stress-test.anschlussplaner.json'
 
 
 @pytest.fixture(scope='module')

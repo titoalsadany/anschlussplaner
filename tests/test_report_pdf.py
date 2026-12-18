@@ -7,11 +7,11 @@ import pytest
 from fastapi.testclient import TestClient
 from pypdf import PdfReader
 
-from gridform import engine, report_pdf, shortcircuit
-from gridform.api import create_app
-from gridform.models import ConnectionRequest, StudyInput, StudyLimits, UncertaintySweep
-from gridform.network import VILLAGE_ID, study_profile
-from gridform.report_pdf import VERDICT
+from anschlussplaner import engine, report_pdf, shortcircuit
+from anschlussplaner.api import create_app
+from anschlussplaner.models import ConnectionRequest, StudyInput, StudyLimits, UncertaintySweep
+from anschlussplaner.network import VILLAGE_ID, study_profile
+from anschlussplaner.report_pdf import VERDICT
 
 FIT = ConnectionRequest(kind="ev", bus_id="home_1", p_kw=11)
 FAIL = ConnectionRequest(kind="ev", bus_id="home_24", p_kw=22)
@@ -115,7 +115,7 @@ def test_endpoint_returns_pdf_and_rejects_unknown_language(tmp_path):
     response = client.post("/api/report/pdf", json=body)
     assert response.status_code == 200
     assert response.headers["content-type"] == "application/pdf"
-    assert 'filename="gridform-home_1-ev-11kW-de.pdf"' in response.headers["content-disposition"]
+    assert 'filename="anschlussplaner-home_1-ev-11kW-de.pdf"' in response.headers["content-disposition"]
     assert len(PdfReader(io.BytesIO(response.content)).pages) == 1
     assert client.post("/api/report/pdf", json={**body, "lang": "fr"}).status_code == 422
     assert client.post("/api/report/pdf", json={**body, "applicant": "x" * 81}).status_code == 422

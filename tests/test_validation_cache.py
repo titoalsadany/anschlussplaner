@@ -4,7 +4,7 @@ from copy import deepcopy
 from unittest.mock import Mock
 
 import pytest
-from gridform import validation
+from anschlussplaner import validation
 
 
 @pytest.fixture
@@ -78,8 +78,8 @@ def test_calculation_error_is_not_cached_as_evidence(evidence):
 
 
 def test_runtime_changes_keep_execution_hashes_distinct(monkeypatch):
-    from gridform import engine
-    from gridform.models import StudyInput
+    from anschlussplaner import engine
+    from anschlussplaner.models import StudyInput
 
     study = StudyInput(request={"kind": "ev", "bus_id": "house_5", "p_kw": 11})
     first = engine.assess(study)

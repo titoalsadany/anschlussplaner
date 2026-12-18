@@ -25,7 +25,7 @@ The external-grid symbol d_net is observed in the VeraGrid fixture
 `src/tests/data/grids/DGS/ThreePhasePowerGroundedStar.dgs`. That fixture comes
 from a newer export target; its presence is not proof of support in every target.
 The minimal import tests this explicitly. No modern FID/OP fields or the rest of
-its electrical schema were transferred into the GRIDFORM DGS 5 exporter.
+its electrical schema were transferred into the Anschlussplaner DGS 5 exporter.
 
 The writer validates unique identifiers, row shapes, finite connection
 coordinates and nonempty references before serialization. Tests check graphical

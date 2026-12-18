@@ -2,10 +2,10 @@
 import io
 import pytest
 from fastapi.testclient import TestClient
-from gridform import engine
-from gridform.api import create_app
-from gridform.batch import BatchError, parse_requests, run_batch
-from gridform.models import StudyInput
+from anschlussplaner import engine
+from anschlussplaner.api import create_app
+from anschlussplaner.batch import BatchError, parse_requests, run_batch
+from anschlussplaner.models import StudyInput
 
 
 def test_german_csv_with_semicolons_and_decimal_comma():

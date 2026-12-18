@@ -1,4 +1,4 @@
-"""Build the demo project files in src/gridform/data/demo_projects/ from real calculations.
+"""Build the demo project files in src/anschlussplaner/data/demo_projects/ from real calculations.
 
 Each demo is made the way the workspace makes a project: version 0 is the original grid; "Use this fix" takes a
 grid-health option (its measures, title and cost); the demo requests are read by the server's request-list parser;
@@ -10,9 +10,9 @@ from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 
-from gridform import __version__, batch, health, planner, projects, reinforce
-from gridform.models import Measure
-from gridform.network import build_network
+from anschlussplaner import __version__, batch, health, planner, projects, reinforce
+from anschlussplaner.models import Measure
+from anschlussplaner.network import build_network
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = projects.DEMO_DIR
@@ -44,7 +44,7 @@ class Demo:
         return option
 
     def add_demo_requests(self, file):
-        rows, errors = batch.parse_requests((ROOT / "src/gridform/web" / file).read_bytes(), file, self.network_id)
+        rows, errors = batch.parse_requests((ROOT / "src/anschlussplaner/web" / file).read_bytes(), file, self.network_id)
         assert not errors, errors
         added = [{"id": r["id"], **r["request"].model_dump(mode="json")} for r in rows]
         title = f"{len(added)} requests added"
@@ -137,7 +137,7 @@ def city_future():
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for demo in (village_today(), village_2034(), city_today(), city_reinforced(), city_future()):
-        path = OUT / f"{projects.slug(demo.name)}.gridform.json"
+        path = OUT / f"{projects.slug(demo.name)}.anschlussplaner.json"
         path.write_text(json.dumps(demo.file(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"{path.relative_to(ROOT)}: {len(demo.state['steps'])} steps, {len(demo.versions)} versions")
 

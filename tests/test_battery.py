@@ -3,10 +3,10 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
-from gridform import battery, timeseries
-from gridform.api import create_app
-from gridform.models import ConnectionRequest, StudyLimits
-from gridform.network import VILLAGE_ID, study_profile
+from anschlussplaner import battery, timeseries
+from anschlussplaner.api import create_app
+from anschlussplaner.models import ConnectionRequest, StudyLimits
+from anschlussplaner.network import VILLAGE_ID, study_profile
 
 CHARGER = ConnectionRequest(kind="ev", bus_id="home_24", p_kw=22)
 SOLAR = ConnectionRequest(kind="pv", bus_id="home_24", p_kw=120)     # smallest round size that breaks 1.1 p.u. on the summer day

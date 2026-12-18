@@ -2,7 +2,7 @@
 import json
 from fastapi.testclient import TestClient
 import pytest
-from gridform.api import create_app
+from anschlussplaner.api import create_app
 from pandapower.powerflow import LoadflowNotConverged
 
 
@@ -79,7 +79,7 @@ def test_busy_calculation_does_not_save(app):
 
 
 def test_solver_failure_is_saved_as_inconclusive(app, monkeypatch):
-    from gridform import engine
+    from anschlussplaner import engine
     def fail(*args, **kwargs):
         raise LoadflowNotConverged('Injected failure')
     monkeypatch.setattr(engine.pp, 'runpp', fail)
@@ -110,7 +110,7 @@ def test_network_registry_and_cross_network_validation(app):
 def test_a_capacity_map_without_a_shipped_file_is_calculated_without_blocking_the_server(app, tmp_path, monkeypatch):
     """The route answers 202 while the map is calculated in the background; another calculation still runs."""
     import threading
-    from gridform import hosting
+    from anschlussplaner import hosting
     release, started = threading.Event(), threading.Event()
     fake = {"network": "simbench_rural3_v1", "ev": {}, "pv": {}}
 
@@ -261,7 +261,7 @@ EIGHT = [{'kind': 'transformer_size', 'sn_kva': 630}, {'kind': 'tap_step', 'step
 
 @pytest.mark.parametrize('model', ['FixInput', 'ReinforceInput', 'DayInput', 'BatteryInput', 'RuleInput', 'YearInput'])
 def test_request_routes_take_as_many_grid_measures_as_a_project_holds(model):
-    from gridform import api, health
+    from anschlussplaner import api, health
     field = 'applied' if model in ('FixInput', 'ReinforceInput') else 'measures'
     body = {'network_id': 'simbench_rural3_v1', 'request': {'kind': 'ev', 'bus_id': 'home_24', 'p_kw': 11}}
     assert health.MAX_REPAIRS == len(EIGHT)

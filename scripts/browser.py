@@ -17,15 +17,15 @@ from contextlib import contextmanager
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-THREE = Path(os.environ.get("THREE_JS", str(ROOT / "src/gridform/web/vendor/three.module.js")))
+THREE = Path(os.environ.get("THREE_JS", str(ROOT / "src/anschlussplaner/web/vendor/three.module.js")))
 
 
 @contextmanager
 def workspace(port=8140, width=1440, height=900, env=None):
     from playwright.sync_api import sync_playwright
-    db = tempfile.mkdtemp(prefix="gridform-browser-")
-    server = subprocess.Popen([sys.executable, "-m", "uvicorn", "gridform.api:create_app", "--factory", "--port", str(port)],
-                              cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT / "src"), "GRIDFORM_DB": f"{db}/studies.sqlite3", **(env or {})},
+    db = tempfile.mkdtemp(prefix="anschlussplaner-browser-")
+    server = subprocess.Popen([sys.executable, "-m", "uvicorn", "anschlussplaner.api:create_app", "--factory", "--port", str(port)],
+                              cwd=ROOT, env={**os.environ, "PYTHONPATH": str(ROOT / "src"), "ANSCHLUSSPLANER_DB": f"{db}/studies.sqlite3", **(env or {})},
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         for _ in range(100):
@@ -60,5 +60,5 @@ def workspace(port=8140, width=1440, height=900, env=None):
 if __name__ == "__main__":
     with workspace(int(sys.argv[1]) if len(sys.argv) > 1 else 8140) as (page, errors):
         page.wait_for_timeout(1500)
-        page.screenshot(path="/tmp/gridform-smoke.png")
+        page.screenshot(path="/tmp/anschlussplaner-smoke.png")
         print("title:", page.title(), "| errors:", errors)

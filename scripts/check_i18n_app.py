@@ -1,10 +1,10 @@
-"""German for the main workspace (gf-app.js, gf-viz.js, gf-scene.js, index.html): dictionary and browser check.
+"""German for the main workspace (ap-app.js, ap-viz.js, ap-scene.js, index.html): dictionary and browser check.
 
-Static: every key given to t()/tc()/N_() and every data-i18n* text in those files must be in gf-de-app.js,
+Static: every key given to t()/tc()/N_() and every data-i18n* text in those files must be in ap-de-app.js,
 with the same {placeholders} and a non-empty value.
-Project walk-through (gf-project.js, its keys are checked statically by check_i18n.py --scope all): in German, New
+Project walk-through (ap-project.js, its keys are checked statically by check_i18n.py --scope all): in German, New
 project, grid health, a preview, Use this fix, Load the demo requests, Check all together, a request with its fixes
-and decision form, Finalize and the summary show no English UI text: no English text of a translated gf-project.js
+and decision form, Finalize and the summary show no English UI text: no English text of a translated ap-project.js
 key (any run of two or more words) and none of PROJECT_ENGLISH. Server data is allowed, listed in SERVER_ENGLISH.
 
     python scripts/check_i18n_app.py            # static and the German project walk-through
@@ -22,8 +22,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WEB = ROOT / "src" / "gridform" / "web"
-JS_FILES = ["gf-app.js", "gf-viz.js", "gf-scene.js"]
+WEB = ROOT / "src" / "anschlussplaner" / "web"
+JS_FILES = ["ap-app.js", "ap-viz.js", "ap-scene.js"]
 CALL = re.compile(r"(?<![\w.$])(tc|t|N_)\(")
 PH = re.compile(r"\{(\w+)\}")
 failures = []
@@ -107,7 +107,7 @@ class Static(HTMLParser):
             self.keys.append(data.strip()); self.pending.pop()
 
 
-def dictionary(name="gf-de-app.js"):
+def dictionary(name="ap-de-app.js"):
     out = subprocess.run(["node", "--input-type=module", "-e",
                           f"import d from {json.dumps((WEB / name).as_uri())}; console.log(JSON.stringify(d))"],
                          capture_output=True, text=True, check=True)
@@ -131,7 +131,7 @@ def static_check():
             fail(f"empty German for {k!r}")
         elif sorted(PH.findall(k)) != sorted(PH.findall(DE[k])):
             fail(f"placeholders differ: {k!r} -> {DE[k]!r}")
-    print(f"static: {len(keys)} keys used, {len(DE)} entries in gf-de-app.js")
+    print(f"static: {len(keys)} keys used, {len(DE)} entries in ap-de-app.js")
     return keys
 
 
@@ -162,9 +162,9 @@ WORDS = re.compile(r"[A-Za-z][A-Za-z’'-]*(?:[ ,][A-Za-z][A-Za-z’'-]*)+")   #
 
 
 def project_runs():
-    """English word runs of the translated gf-project.js keys, as they could appear in the page."""
-    src = (WEB / "gf-project.js").read_text()
-    de = {**dictionary(), **dictionary("gf-de-modules.js")}
+    """English word runs of the translated ap-project.js keys, as they could appear in the page."""
+    src = (WEB / "ap-project.js").read_text()
+    de = {**dictionary(), **dictionary("ap-de-modules.js")}
     runs = set()
     for k in call_keys(src):
         if k not in de or de[k] == k:
@@ -208,7 +208,7 @@ def project_check():
         idle(page)
         page.evaluate("""fetch('/api/auth/register', {method: 'POST', headers: {'content-type': 'application/json'},
                          body: JSON.stringify({username: 'i18n-project', password: 'correct-horse-battery'})})""")
-        page.evaluate("async () => { const m = await import('/gf-i18n.js'); m.setLang('de'); }")
+        page.evaluate("async () => { const m = await import('/ap-i18n.js'); m.setLang('de'); }")
         page.reload()
         page.wait_for_selector("#account .acct-btn", timeout=LONG)
         idle(page)
@@ -267,7 +267,7 @@ def project_check():
         page.wait_for_selector('#right [data-act="pj-focus-reqs"]', timeout=LONG)
         grab(page, "solve")
         # then every request rejected (saved elsewhere, as another tab would): the check holds and Finalize is the action
-        page.evaluate("""async () => { const id = localStorage.getItem('gridform.project'), d = await (await fetch('/api/grid-projects/' + id)).json();
+        page.evaluate("""async () => { const id = localStorage.getItem('anschlussplaner.project'), d = await (await fetch('/api/grid-projects/' + id)).json();
           const decisions = Object.fromEntries(d.state.requests.map((r) => [r.id, { key: 'reject', kw: null }]));
           const state = { ...d.state, decisions, steps: [...d.state.steps, { n: d.state.steps.length, kind: 'decision', title: 'All requests rejected', note: '' }] };
           await fetch('/api/grid-projects/' + id + '/versions', { method: 'POST', headers: { 'content-type': 'application/json' },
@@ -296,7 +296,7 @@ def project_check():
                     found.setdefault((needle, line.strip()[:140]), label)
     for (needle, line), label in found.items():
         fail(f"English UI text in the German project ({label}): {needle!r} in {line!r}")
-    print(f"project: {len(seen)} German screens, {len(runs)} English word runs of gf-project.js keys")
+    print(f"project: {len(seen)} German screens, {len(runs)} English word runs of ap-project.js keys")
 
 
 if __name__ == "__main__":

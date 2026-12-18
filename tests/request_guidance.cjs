@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const source = fs.readFileSync(path.join(__dirname, '../src/gridform/web/gf-project.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../src/anschlussplaner/web/ap-project.js'), 'utf8');
 const translate = (text, values = {}) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 const context = {P: {solves: new Map(), doc: {project: {id: 'p'}}, saving: false},
   inputKey: () => 'key', RUNNING: new Set(), t: translate, N_: x => x,

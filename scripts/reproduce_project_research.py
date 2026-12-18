@@ -3,21 +3,21 @@ import hashlib
 import json
 from pathlib import Path
 
-from gridform import health, network
-from gridform.models import ConnectionRequest
-from gridform.project_report import step_states
+from anschlussplaner import health, network
+from anschlussplaner.models import ConnectionRequest
+from anschlussplaner.project_report import step_states
 
 ROOT = Path(__file__).resolve().parents[1]
 SELECTIONS = {
-    'village-today-stress-test.gridform.json': [(0, 'Original'), (1, 'Baseline repair'), (2, 'Requests added'), (7, 'Final plan')],
-    'city-today-checked-reinforcement.gridform.json': [(0, 'Original'), (1, 'Requests added'), (4, 'Final plan')],
+    'village-today-stress-test.anschlussplaner.json': [(0, 'Original'), (1, 'Baseline repair'), (2, 'Requests added'), (7, 'Final plan')],
+    'city-today-checked-reinforcement.anschlussplaner.json': [(0, 'Original'), (1, 'Requests added'), (4, 'Final plan')],
 }
 
 
 def reproduce(root=ROOT):
     rows = []
     for name, selections in SELECTIONS.items():
-        path = root / 'src/gridform/data/demo_projects' / name
+        path = root / 'src/anschlussplaner/data/demo_projects' / name
         file = json.loads(path.read_text())
         states = [v['state'] for v in file['versions']]
         for step, label in selections:
