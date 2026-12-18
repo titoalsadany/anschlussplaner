@@ -46,7 +46,12 @@ def workspace(port=8140, width=1440, height=900, env=None):
             page.route("**/fonts.g*/**", lambda r: r.abort())
             page.goto(f"http://127.0.0.1:{port}/")
             page.wait_for_selector("#left .row, #left button, #left li", timeout=60000)
-            yield page, errors
+            try:
+                yield page, errors
+            except Exception:
+                page.screenshot(path="/tmp/anschlussplaner-browser-failure.png")
+                Path("/tmp/anschlussplaner-browser-failure.txt").write_text(page.locator("body").inner_text())
+                raise
             browser.close()
     finally:
         server.terminate()

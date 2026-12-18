@@ -193,6 +193,7 @@ def project_check():
       return text; }"""
 
     def grab(page, label, shot=True):
+        print("screen:", label, flush=True)
         page.wait_for_timeout(300)
         seen.append((label, page.evaluate(grab_js, hide)))
         if shot:
@@ -261,11 +262,12 @@ def project_check():
         grab(page, "decision")
         page.click('#right [data-act="pj-req-back"]')
         page.wait_for_selector('#right [data-act="pj-req"][data-v="NA-2611"]')
-        # Phase 2: Finalize needs a final check without new problems (409 not_solved). Solve these problems first: the
-        # 14 open demo requests are more than a solve takes, so the server refuses and the panel offers Change requests.
-        page.click('#right [data-act="pj-solve"]')
-        page.wait_for_selector('#right [data-act="pj-focus-reqs"]', timeout=LONG)
-        grab(page, "solve")
+        # Fourteen open requests exceed the 12-request planning group. The current
+        # interface explains the limit before offering Solve and keeps every request.
+        page.wait_for_selector('#right [data-act="pj-details"]', timeout=LONG)
+        assert page.locator('#right [data-act="pj-solve"]').count() == 0
+        assert page.locator('#right [data-act="pj-req"]').count() == 14
+        grab(page, "solve-limit")
         # then every request rejected (saved elsewhere, as another tab would): the check holds and Finalize is the action
         page.evaluate("""async () => { const id = localStorage.getItem('anschlussplaner.project'), d = await (await fetch('/api/grid-projects/' + id)).json();
           const decisions = Object.fromEntries(d.state.requests.map((r) => [r.id, { key: 'reject', kw: null }]));
