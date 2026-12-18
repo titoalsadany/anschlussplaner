@@ -58,6 +58,20 @@ The Excel workbook defaults to German. **Download → Project file** keeps the s
 
 Imported networks are checked before normalisation. Invalid voltage, cable and transformer ratings are reported with the original table, element ID and field. Duplicate equipment labels produce a warning; IDs and values are not silently renamed or repaired.
 
+## Power BI Desktop
+
+[Download the Village report](https://github.com/titoalsadany/gridform-connect/raw/refs/heads/main/powerbi/GRIDFORM-Village.zip) · [Download all five demo projects](https://github.com/titoalsadany/gridform-connect/raw/refs/heads/main/powerbi/GRIDFORM-PowerBI.zip)
+
+1. Extract the entire ZIP. Keep `GRIDFORM.pbip` beside the report and semantic model folders.
+2. Open `GRIDFORM.pbip` in Power BI Desktop. **On first open, click Refresh now or Home → Refresh**, wait for the tables to load, then save.
+3. In the five-project report, select one project on each page to see its KPIs and planning curves. The Village report opens without a project selector.
+
+**Blank charts or “Some of the tables have incomplete or no data”?** Refresh loads the snapshot embedded in the project. If the screen stays empty, clear any filters and check `START.html` in your browser. The Village example has 14 requests, 10 open and €18,300 in estimated costs. If Refresh reports an error, include the table name and error message when reporting it.
+
+**Leerer Bericht beim ersten Öffnen?** ZIP vollständig entpacken, `GRIDFORM.pbip` öffnen und **Jetzt aktualisieren** oder **Start → Aktualisieren** wählen. Danach speichern. Bei mehreren Projekten auf jeder Seite ein Projekt auswählen. Die Vorschau in `START.html` funktioniert auch ohne Power BI.
+
+The report compares the last step that added requests with the final plan. When no requests were added, it uses the initial network instead. Red indicators flag values outside the project limits. Costs are planning assumptions. Refresh reloads the same saved data and does not run a new grid calculation.
+
 ## PowerFactory export
 
 In a project, choose the saved version and step, then **Download → PowerFactory**. **Include native single-line diagram** is enabled by default. Import the DGS file into PowerFactory to inspect the electrical network and diagram. The export package includes expected pandapower results for comparison.
