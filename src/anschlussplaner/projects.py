@@ -165,7 +165,7 @@ class FileVersion(Model):
 
 
 class ProjectFile(Model):
-    format: Literal['anschlussplaner-project', 'gridform-project']  # files saved before the rename still import
+    format: Literal['anschlussplaner-project', 'gridform-project']
     version: Literal[1]
     app_version: str = Field(max_length=40)
     project: FileProject

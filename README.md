@@ -1,26 +1,24 @@
 # Anschlussplaner
 
-A browser tool for exploring low-voltage grid connections with Python, pandapower and SimBench.
+Explore how EV chargers, heat pumps and rooftop solar affect a low-voltage grid. Anschlussplaner runs in your browser, uses pandapower for the calculations and includes SimBench networks to try it on.
 
-> **Formerly “GRIDFORM Connect”.** Renamed in December 2026: “grid-forming” is an established term for inverter control, which this tool is not about. Anschlussplaner (German for *connection planner*) says what it does. Project files saved under the old name (`.gridform.json`) and the old `GRIDFORM_*` settings still work.
+I’m Mohamed Khaled, an electrical engineering and information technology student at the University of Duisburg-Essen. I built this project to learn how connection planning works: where a grid reaches its limits, which changes help, and what they might cost.
 
-**Actively developed.** This is a working development release. I am still improving the workflow, testing more networks and expanding the PowerFactory export. Updates will appear here as the project develops.
+You can add connection requests on a map, check them together, compare plans and save your decisions. The project keeps a history of each step, with PDF and Excel reports at the end.
 
-I’m Mohamed Khaled, an electrical engineering and information technology student at the University of Duisburg-Essen. I built Anschlussplaner to understand how new EV chargers and solar systems affect a distribution grid, and how different planning choices change the result. It brings the network, requests, calculations and decisions into one saved project. Calculations run in pandapower.
+## Run locally
 
-## Start on Windows
+Use Python 3.11–3.13; I recommend 3.12.
 
-Install Python 3.12. Download and extract this repository, then open PowerShell in the folder that contains `start-windows.ps1` and `pyproject.toml`.
+On Windows, download and extract the repository, then open PowerShell in the folder containing `start-windows.ps1`:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\start-windows.ps1
 ```
 
-The first start installs the dependencies and can take a few minutes. Open http://127.0.0.1:8000 and sign in with **tito / 12345**. This account is created by the local launcher for trying the app on your own computer.
+The first run installs the dependencies and creates a local demo account: **tito / 12345**. Open the address printed by the launcher, usually http://127.0.0.1:8000.
 
-If PowerShell says the script does not exist, you are in the wrong folder. Open the extracted folder until you can see `start-windows.ps1`, then open the terminal there.
-
-For macOS/Linux:
+On macOS or Linux:
 
 ```bash
 python3 -m venv .venv
@@ -30,71 +28,51 @@ python scripts/add_user.py tito 12345
 python -m uvicorn anschlussplaner.api:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
-Use Python 3.11–3.13; Python 3.12 is recommended. Run one server process.
+Keep one server process running. Accounts and projects are stored in `data/studies.sqlite3`; stop the server before backing it up.
 
-## Your first project
+## Try a project
 
-1. Choose **New project**, name it and select a network. **City today** is a useful place to start. Review the load assumptions before creating it.
-2. Open **Original grid**. If it already has a voltage or loading problem, review a repair and choose **Use this fix** before adding connections.
-3. Select a home on the map, choose **Add connection here**, and enter the charger or solar power in kW.
-4. Add a few requests, then **Check all together**. A request can fit on its own and still cause a problem when combined with the others.
-5. If new problems appear, choose **Solve these problems**. Compare the offered plans, their costs and the power each customer would receive. **Use this plan** saves your choice and checks the requests together again.
-6. Add the next group of requests and repeat. When the final check passes, **Finalize** and download the report, Excel workbook or project file.
+1. Choose **New project**, pick a network and review its load assumptions. **City today** is a good starting point.
+2. Check **Original grid** and repair any existing voltage or loading problems.
+3. Select a home on the map and choose **Add connection here**. Enter the requested power, then add a few more requests.
+4. Click **Check all together**. If the requests cause problems, use **Solve these problems** to compare grid upgrades and flexible connection options.
+5. Choose **Use this plan**, review the result and **Finalize** to download the PDF report, Excel workbook or saved project.
 
-**Start small.** The joint planner solves up to **12 open requests at a time**. A project can hold up to **120 requests**, including decided ones. If the app asks for fewer new requests, keep a smaller group, solve and apply its plan, then add the next group. Requests already decided remain in the electrical check. New additions can affect earlier decisions, so always review the new joint result. Working in groups is practical, but may find a different plan from a larger optimisation.
+The planner handles up to **12 open requests at once**, with **120 requests per project**. Add larger lists in groups and check the combined result after each plan. Earlier decisions stay in the grid calculation, so a later request can affect them.
 
-You can undo a saved edit with **Undo** or **Ctrl+Z** outside a text field. **History** lets you inspect an earlier version; **Continue from this version** restores it as a new entry. To keep experimenting after finalising, reopen the project.
+Use **Undo** or **Ctrl+Z** to undo an edit. **History** lets you revisit earlier versions, and **Reopen** lets you continue a finalised project.
 
-The request step shows how many requests are open and saved. If more than 12 need planning (including decisions that need to be reopened), use **Details per request** to review individual decisions before solving. Your saved requests remain in the joint check; the tool does not silently remove them.
+The **Capacity** view estimates extra EV or solar capacity and can run a representative day study. **Grid data** shows the network model; **Evidence** contains the assumptions and checks. You can also import a supported pandapower JSON or Excel network.
 
-## What the views show
+[Setup, walkthrough and demo](docs/start-and-demo.md)
 
-| View | Use it for |
-|---|---|
-| Map | Select homes, add requests, review problems and apply plans. |
-| Capacity | Estimate extra EV or solar capacity at the selected saved step, or run a representative day study. Capacity at different homes cannot simply be added together. |
-| Grid data | Inspect the network and the equipment used at the selected step. |
-| Evidence | Read the assumptions, checks and research, and review the PowerFactory comparison. |
+## Power BI
 
-The Excel workbook defaults to German. **Download → Project file** keeps the saved project history. Local accounts and projects live in `data/studies.sqlite3`; stop the server before backing up or moving the database. Imported networks also need their original network data when moving installations.
+[Village report](https://github.com/titoalsadany/anschlussplaner/raw/refs/heads/main/powerbi/Anschlussplaner-Village.zip) · [All five demo projects](https://github.com/titoalsadany/anschlussplaner/raw/refs/heads/main/powerbi/Anschlussplaner-PowerBI.zip)
 
-Imported networks are checked before normalisation. Invalid voltage, cable and transformer ratings are reported with the original table, element ID and field. Duplicate equipment labels produce a warning; IDs and values are not silently renamed or repaired.
+Extract the whole ZIP and open `Anschlussplaner.pbip` in Power BI Desktop. Click **Home → Refresh** on first open, then save. For the five-project report, select a project on each page. `START.html` provides a browser preview without Power BI.
 
-## Power BI Desktop
+The reports compare the added requests with the final plan. Refresh reloads the included snapshot; it does not run a new grid calculation.
 
-[Download the Village report](https://github.com/titoalsadany/anschlussplaner/raw/refs/heads/main/powerbi/Anschlussplaner-Village.zip) · [Download all five demo projects](https://github.com/titoalsadany/anschlussplaner/raw/refs/heads/main/powerbi/Anschlussplaner-PowerBI.zip)
+## PowerFactory
 
-1. Extract the entire ZIP. Keep `Anschlussplaner.pbip` beside the report and semantic model folders.
-2. Open `Anschlussplaner.pbip` in Power BI Desktop. **On first open, click Refresh now or Home → Refresh**, wait for the tables to load, then save.
-3. In the five-project report, select one project on each page to see its KPIs and planning curves. The Village report opens without a project selector.
+Choose **Download → PowerFactory** from a saved project step to export the network and a native single-line diagram as DGS, along with pandapower results for comparison.
 
-**Blank charts or “Some of the tables have incomplete or no data”?** Refresh loads the snapshot embedded in the project. If the screen stays empty, clear any filters and check `START.html` in your browser. The Village example has 14 requests, 10 open and €18,300 in estimated costs. If Refresh reports an error, include the table name and error message when reporting it.
+The minimal reference network has been imported and its load flow checked. Selected transformer, solar and fixed-tap cases have also been compared. Larger layouts and complete city comparisons are still being checked.
 
-**Leerer Bericht beim ersten Öffnen?** ZIP vollständig entpacken, `Anschlussplaner.pbip` öffnen und **Jetzt aktualisieren** oder **Start → Aktualisieren** wählen. Danach speichern. Bei mehreren Projekten auf jeder Seite ein Projekt auswählen. Die Vorschau in `START.html` funktioniert auch ohne Power BI.
+[Export guide](docs/native-powerfactory-diagram.md) · [Recorded comparisons](evidence/powerfactory-phase4-user-results.md)
 
-The report compares the last step that added requests with the final plan. When no requests were added, it uses the initial network instead. Red indicators flag values outside the project limits. Costs are planning assumptions. Refresh reloads the same saved data and does not run a new grid calculation.
+## Scope
 
-## PowerFactory export
+This is a student project under active development. It includes six SimBench snapshots and a small teaching network. These are benchmark models, not measured networks from a grid operator.
 
-In a project, choose the saved version and step, then **Download → PowerFactory**. **Include native single-line diagram** is enabled by default. Import the DGS file into PowerFactory to inspect the electrical network and diagram. The export package includes expected pandapower results for comparison.
+Results depend on the chosen loads, equipment and operating points. Costs are estimates, and the day study represents one day. The tool supports preliminary studies; connection approval and a full standards assessment still require a separate engineering review.
 
-The minimal reference network has been imported successfully: its native diagram appeared and its load flow ran. Selected transformer, solar and fixed-tap reference calculations have also been compared. Larger diagram layouts and complete city comparisons are still being checked. Support applies to the documented balanced snapshot scope; unsupported equipment is reported rather than silently discarded.
-
-[PowerFactory guide](docs/native-powerfactory-diagram.md) · [Recorded comparisons](evidence/powerfactory-phase4-user-results.md)
-
-## Research and current scope
-
-The package contains six frozen SimBench network snapshots and a small teaching network. SimBench supplies public benchmark models, not the measured network of a particular operator. Anschlussplaner studies voltage, cable and transformer loading under stated assumptions, compares candidate measures and records the decisions.
-
-The representative day study uses quarter-hour profiles. Its result applies to that day and its assumptions. Planning costs are estimates. A successful calculation is not an operator connection approval or a complete standards assessment.
-
-[Project overview](docs/project-overview.html) · [Research and results](docs/research-evidence.html) · [Architecture](docs/architecture.md) · [Development status](docs/development.md)
-
-Next work includes broader PowerFactory acceptance, clearer large-request workflows and more comparative studies. Numerical findings are linked to recorded evidence; unfinished checks remain labelled.
+[Project overview](docs/project-overview.html) · [Research and results](docs/research-evidence.html) · [Architecture](docs/architecture.md) · [Current work](docs/development.md)
 
 ## Development
 
-Activate the project’s `.venv` before running these commands.
+With the virtual environment active:
 
 ```bash
 python -m pip install -c requirements-tested.txt -e '.[test]'
@@ -103,12 +81,8 @@ python -m pytest
 node tests/request_guidance.cjs
 ```
 
-The developer command uses the recorded dependency versions. The UI logic check needs Node.js; running the application itself needs Python. GitHub checks are configured for Python 3.12 on Linux and Windows. Tests cover calculation behaviour, saved projects, ownership, exports and reference cases. Recorded checks are in [the verification record](evidence/phase4-native-verification.md). The verification record identifies the checks run for this release.
+The last check needs Node.js. Tests cover calculations, saved projects, account ownership, exports and reference cases. See the [verification record](evidence/phase4-native-verification.md) for recorded results.
 
-Please include the network, assumptions, steps to reproduce and the error message when reporting a problem. Remove private network data and account details before sharing an example.
+To report a problem, include the network, assumptions, steps and error message. Leave out private network data and account details.
 
-## Data and access
-
-SimBench extracts retain their own licence terms: see [third-party notices](THIRD_PARTY_NOTICES.md). No source-code reuse licence has been selected yet.
-
-For restricted sharing, use a **private GitHub repository** and invite individual GitHub accounts. GitHub repository access is separate from the app's local sign-in. A public portfolio repository is readable without a password. Never upload your local database, `.env`, tokens or private imported networks.
+SimBench data retains its own licence terms; see [third-party notices](THIRD_PARTY_NOTICES.md). No source-code reuse licence has been selected yet.

@@ -1,4 +1,4 @@
-"""Projects and settings from before the rename to Anschlussplaner keep working."""
+"""Check supported project formats and environment variable aliases."""
 import importlib, json, os, subprocess, sys
 
 from anschlussplaner.projects import ProjectFile  # noqa: F401  (import path must exist)
